@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LexWrite Legal</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+:root{--ink:#1d2433;--paper:#fbfaf9;--wine:#7a2e3a;--line:#ddd8d2;--mute:#666b78;--e:#b42318;--w:#a86a0a;--i:#3a6ea5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.45 "Segoe UI",system-ui,sans-serif}
+header{padding:14px 14px 10px;border-bottom:2px solid var(--wine)}
+h1{margin:0;font:700 21px Georgia,serif;letter-spacing:.2px}
+header p{margin:2px 0 0;color:var(--mute);font-size:12px}
+nav{display:flex;border-bottom:1px solid var(--line)}
+nav button{flex:1;padding:9px 4px;background:none;border:0;border-bottom:3px solid transparent;font:inherit;color:var(--mute);cursor:pointer}
+nav button.on{color:var(--wine);border-bottom-color:var(--wine);font-weight:600}
+section{display:none;padding:12px 14px 24px}
+section.on{display:block}
+label{display:block;margin:10px 0 3px;font-weight:600;font-size:12px}
+select,input,textarea{width:100%;padding:7px;border:1px solid var(--line);border-radius:4px;background:#fff;font:inherit;color:inherit}
+textarea{min-height:110px;resize:vertical;font-family:Georgia,serif;font-size:13px}
+button.b{padding:8px 12px;border:1px solid var(--wine);background:var(--wine);color:#fff;border-radius:4px;font:inherit;cursor:pointer;margin:8px 6px 0 0}
+button.b.g{background:#fff;color:var(--wine)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--i);outline-offset:1px}
+ul{list-style:none;margin:10px 0 0;padding:0}
+li{border-left:4px solid var(--line);padding:6px 8px;margin:0 0 8px;background:#fff;border-radius:0 4px 4px 0}
+li.e{border-color:var(--e)}li.w{border-color:var(--w)}li.i{border-color:var(--i)}
+li p{margin:0 0 4px}
+li button{font:inherit;font-size:12px;padding:2px 9px;margin-right:6px;border:1px solid var(--line);background:var(--paper);border-radius:3px;cursor:pointer}
+.sum{font-weight:600;margin:12px 0 0}.ok{color:#2c6b3f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.grid button{padding:8px 6px;border:1px solid var(--line);background:#fff;border-radius:4px;font:inherit;cursor:pointer}
+.grid button:hover{border-color:var(--wine)}
+.note{color:var(--mute);font-size:12px;margin-top:10px}
+#msg{position:sticky;bottom:0;padding:7px 14px;background:var(--ink);color:#fff;font-size:12px;display:none}
+@media (prefers-reduced-motion:no-preference){nav button{transition:color .15s}}
+</style>
+</head>
+<body>
+<header>
+  <h1>LexWrite</h1>
+  <p>High Court drafting, Bombay Bench at Aurangabad. English.</p>
+</header>
+<nav>
+  <button class="on" data-tab="check">Check</button>
+  <button data-tab="draft">Draft</button>
+  <button data-tab="ai">AI</button>
+  <button data-tab="set">Settings</button>
+</nav>
+
+<section id="check" class="on">
+  <label for="type">Document type</label>
+  <select id="type"></select>
+  <button class="b" id="scan">Check document</button>
+  <button class="b g" id="gram">Grammar (English)</button>
+  <button class="b g" id="fmt">Auto-format</button>
+  <div id="res"></div>
+  <p class="note">Checks structure, prayer style, legal phrasing, party terms and CrPC/IPC references. Grammar sends text to LanguageTool (free); sensitive details are masked first.</p>
+</section>
+
+<section id="draft">
+  <button class="b" id="skel">Insert full skeleton</button>
+  <div class="grid" id="clauses"></div>
+  <p class="note">Text goes in at the cursor. Fill every [BRACKET] yourself; nothing here is a fact about your case.</p>
+</section>
+
+<section id="ai">
+  <label for="mode">What should it do with the selected text?</label>
+  <select id="mode">
+    <option value="formal">Make formal (High Court English)</option>
+    <option value="shorter">Make shorter</option>
+    <option value="stronger">Make more persuasive</option>
+    <option value="grounds">Draft grounds from rough notes</option>
+    <option value="marathi">Translate to legal Marathi</option>
+    <option value="english">Translate to legal English</option>
+  </select>
+  <button class="b" id="run">Rewrite selection</button>
+  <label for="out">Result</label>
+  <textarea id="out" placeholder="The suggestion appears here. Read it before using it."></textarea>
+  <button class="b" id="repl">Replace selection</button>
+  <button class="b g" id="below">Insert below</button>
+  <p class="note">AI can misstate law. Verify every section and citation against the Act or a judgment before filing.</p>
+</section>
+
+<section id="set">
+  <label for="law">Criminal law references</label>
+  <select id="law">
+    <option value="bnss">BNSS / BNS (matters filed after 1 July 2024)</option>
+    <option value="crpc">CrPC / IPC (older matters)</option>
+  </select>
+  <label for="style">Prayer style</label>
+  <select id="style">
+    <option value="hence">HENCE IT IS PRAYED THAT :- A.. B.. C..</option>
+    <option value="abc">It is, therefore, most respectfully prayed ... (a), (b), (c)</option>
+  </select>
+  <label for="size">Auto-format font size</label>
+  <select id="size"><option>13</option><option>14</option></select>
+  <label for="key">Gemini API key (free, from Google AI Studio)</label>
+  <input id="key" type="password" autocomplete="off">
+  <label for="model">Gemini model name</label>
+  <input id="model" placeholder="gemini-2.0-flash">
+  <label for="names">Names to hide before sending (comma separated)</label>
+  <input id="names" placeholder="Client name, opponent name">
+  <label><input type="checkbox" id="redact" style="width:auto"> Mask phone, email, Aadhaar and PAN numbers before sending</label>
+  <p class="note">The key is stored only in this add-in on your computer. Free tiers have daily limits and their data terms can change, so check them before sending confidential matter.</p>
+</section>
+<div id="msg" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get:(k,d)=>{try{return localStorage.getItem('lw_'+k)??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem('lw_'+k,v)}catch{}}};
+function toast(t){const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.display='none',4500)}
+
+/* ---------- Core: document types ---------- */
+const TYPES={
+ writ:{n:'Writ Petition (Art. 226)',t:/ARTICLE\s*226/i,tm:'Title should cite Article 226 of the Constitution of India.',other:1,ver:1},
+ crwp:{n:'Criminal Writ / Quashing',t:/SECTION\s*(?:482|528)|ARTICLE\s*226/i,tm:'Title should cite Section 482 CrPC or 528 BNSS (and Article 226 if invoked).',other:1,ver:1},
+ bail:{n:'Bail Application',t:/SECTIONS?\s*(?:437|439|480|483)/i,tm:'Title should cite Section 437/439 CrPC or 480/483 BNSS.',other:1,ver:1,x:[[/custody|arrest/i,'State the date of arrest and the period of custody.'],[/parity|co-accused|cooperat|delay/i,'No bail grounds detected (parity, cooperation, delay, etc.).']]},
+ abail:{n:'Anticipatory Bail',t:/SECTION\s*(?:438|482)/i,tm:'Title should cite Section 438 CrPC or 482 BNSS.',other:1,ver:1,x:[[/apprehen/i,'State the apprehension of arrest.']]},
+ capp:{n:'Criminal Appeal / Revision',t:/APPEAL|REVISION/i,tm:'Title should say Criminal Appeal or Revision Application.',other:1,ver:0,x:[[/judgment|order/i,'Identify the judgment/order challenged, with court and date.']]},
+ sapp:{n:'Second Appeal',t:/SECOND APPEAL/i,tm:'Title should say Second Appeal.',other:1,ver:0,x:[[/substantial question/i,'Frame the substantial question(s) of law (Section 100 CPC).']]},
+ caveat:{n:'Caveat (S.148A CPC)',t:/148\s*-?\s*A/i,tm:'Title should cite Section 148A CPC.',other:0,ver:0,noGrounds:1,x:[[/ex[\s-]?parte/i,'Pray that no ex parte order be passed without hearing the caveator.']]},
+ appl:{n:'Application (misc.)',t:/APPLICATION/i,tm:'Title should say "Application under [provision]".',other:0,ver:1}
+};
+const TITLES=l=>({
+ writ:'WRIT PETITION UNDER ARTICLE 226 OF THE CONSTITUTION OF INDIA',
+ crwp:l=='bnss'?'CRIMINAL WRIT PETITION UNDER SECTION 528 OF THE BHARATIYA NAGARIK SURAKSHA SANHITA, 2023 AND ARTICLE 226 OF THE CONSTITUTION OF INDIA':'CRIMINAL WRIT PETITION UNDER SECTION 482 OF THE CODE OF CRIMINAL PROCEDURE, 1973 AND ARTICLE 226 OF THE CONSTITUTION OF INDIA',
+ bail:l=='bnss'?'BAIL APPLICATION UNDER SECTION 483 OF THE BHARATIYA NAGARIK SURAKSHA SANHITA, 2023':'BAIL APPLICATION UNDER SECTION 439 OF THE CODE OF CRIMINAL PROCEDURE, 1973',
+ abail:l=='bnss'?'ANTICIPATORY BAIL APPLICATION UNDER SECTION 482 OF THE BHARATIYA NAGARIK SURAKSHA SANHITA, 2023':'ANTICIPATORY BAIL APPLICATION UNDER SECTION 438 OF THE CODE OF CRIMINAL PROCEDURE, 1973',
+ capp:'CRIMINAL APPEAL NO. ____ OF 20__',
+ sapp:'SECOND APPEAL UNDER SECTION 100 OF THE CODE OF CIVIL PROCEDURE, 1908',
+ caveat:'CAVEAT UNDER SECTION 148A OF THE CODE OF CIVIL PROCEDURE, 1908',
+ appl:'APPLICATION UNDER [PROVISION]'});
+
+/* ---------- Core: law mapping (verify against the Acts) ---------- */
+const CRPC={'482':'528','438':'482','437':'480','439':'483','154':'173','173':'193','164':'183','161':'180','313':'351','397':'438','389':'430','125':'144','41A':'35(3)','197':'218','156(3)':'175(3)'};
+const IPC={'302':'103','304':'105','304B':'80','307':'109','323':'115','354':'74','376':'64','379':'303','406':'316','420':'318','498A':'85','504':'352','506':'351','34':'3(5)','120B':'61'};
+
+/* ---------- Core: legal phrase rules ---------- */
+const PHRASES=[
+ [/\bnull and void\b/gi,'void','Redundant pair'],[/\beach and every\b/gi,'every','Redundant pair'],
+ [/\bdue to the fact that\b/gi,'because','Wordy'],[/\bat this point in time\b/gi,'now','Wordy'],[/\bin order to\b/gi,'to','Wordy'],
+ [/\b(?:honourable|honorable|Honble|Hon\.ble)\b/gi,"Hon'ble",'Use Hon\'ble consistently'],
+ [/\b(?:petetioner|petioner)(s?)\b/gi,'Petitioner$1','Spelling'],[/\brespondant(s?)\b/gi,'Respondent$1','Spelling'],
+ [/\bprima[-\s]?facie\b(?<!prima facie)/gi,'prima facie','Latin term'],[/\bsub[-]?judice\b/gi,'sub judice','Latin term'],
+ [/\bex[-]?parte\b/gi,'ex parte','Latin term'],[/\bbona[-]?fide\b/gi,'bona fide','Latin term'],[/\bmala[-]?fide\b/gi,'mala fide','Latin term'],
+ [/\band\/or\b/gi,null,'Ambiguous "and/or": choose one']
+];
+
+/* ---------- Word helpers ---------- */
+const docText=()=>Word.run(async c=>{const b=c.document.body;b.load('text');await c.sync();return b.text});
+const selText=()=>Word.run(async c=>{const s=c.document.getSelection();s.load('text');await c.sync();return s.text});
+const replaceAll=(f,r)=>Word.run(async c=>{const x=c.document.body.search(f.slice(0,250),{matchCase:false});x.load('items');await c.sync();x.items.forEach(i=>i.insertText(r,'Replace'));await c.sync();return x.items.length});
+const locate=f=>Word.run(async c=>{const x=c.document.body.search(f.slice(0,250));x.load('items');await c.sync();if(x.items.length)x.items[0].select();await c.sync();return x.items.length});
+const put=t=>Word.run(async c=>{c.document.getSelection().insertText(t+'\n','End');await c.sync()});
+
+/* ---------- Privacy: mask before any cloud call ---------- */
+function mask(t){
+ const map=[];let n=0;const sub=(re,tag)=>{t=t.replace(re,m=>{const k=`[${tag}${++n}]`;map.push([k,m]);return k})};
+ store.get('names','').split(',').map(s=>s.trim()).filter(Boolean).forEach(nm=>sub(new RegExp(nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'NAME'));
+ if(store.get('redact','1')=='1'){sub(/\b\d{4}\s?\d{4}\s?\d{4}\b/g,'ID');sub(/\b[A-Z]{5}\d{4}[A-Z]\b/g,'ID');sub(/(?:\+91[\s-]?)?\b[6-9]\d{9}\b/g,'PHONE');sub(/[\w.+-]+@[\w-]+\.[\w.]+/g,'EMAIL')}
+ return{t,map}}
+const unmask=(t,map)=>map.reduce((s,[k,v])=>s.split(k).join(v),t);
+
+/* ---------- Free APIs ---------- */
+async function gemini(prompt,sys){
+ const key=store.get('key','');if(!key)throw new Error('Add your free Gemini API key in Settings.');
+ const model=store.get('model','')||'gemini-2.0-flash';
+ const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:prompt}]}]})});
+ if(!r.ok)throw new Error(`Gemini returned ${r.status}. Check the key, the model name, or whether the daily free limit is used up.`);
+ const j=await r.json();return(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text).join('')}
+async function langtool(text){
+ const r=await fetch('https://api.languagetool.org/v2/check',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({text,language:'en-GB'})});
+ if(!r.ok)throw new Error(`LanguageTool returned ${r.status}. Try again later.`);return(await r.json()).matches}
+const SYS='You are an expert Indian legal drafter (Bombay High Court, Aurangabad Bench practice). Never invent facts, case names, citations or statute sections; mark anything missing as [REQUIRED: ...]. Keep all bracketed placeholders unchanged. Output only the resulting text, with no commentary.';
+const MODES={
+ formal:'Rewrite in formal, precise Indian High Court legal English. Keep every fact, party reference and meaning unchanged.',
+ shorter:'Make this shorter and tighter without losing any fact, party reference or legal meaning.',
+ stronger:'Make this more persuasive in a respectful court tone. Do not add facts.',
+ grounds:'Turn these rough notes into numbered grounds. Each ground starts with "That" and is a complete formal sentence; end with a concluding ground. Do not invent facts, sections or case law.',
+ marathi:'Translate into formal legal Marathi (Devanagari) as used in Maharashtra courts. Keep names, numbers and section references unchanged.',
+ english:'Translate into formal legal English as used in the High Court. Keep names, numbers and section references unchanged.'};
+
+/* ---------- Checker ---------- */
+let ISSUES=[];
+function render(){
+ const el=$('#res');
+ if(!ISSUES.length){el.innerHTML='<p class="sum ok">No issues found by these rules. Still review the draft yourself before filing.</p>';return}
+ const o={e:0,w:1,i:2},c={e:0,w:0,i:0};ISSUES.forEach(x=>c[x.s]++);
+ ISSUES.sort((a,b)=>o[a.s]-o[b.s]);
+ el.innerHTML=`<p class="sum">${c.e} must fix, ${c.w} should fix, ${c.i} notes</p><ul>`+ISSUES.map((x,i)=>`<li class="${x.s}"><p>${esc(x.m)}</p>${x.fix?`<button data-a="fix" data-i="${i}">Fix</button>`:''}${x.q?`<button data-a="find" data-i="${i}">Find</button>`:''}</li>`).join('')+'</ul>'}
+$('#res').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;const x=ISSUES[+b.dataset.i];
+ try{if(b.dataset.a=='fix'){await x.fix();ISSUES.splice(+b.dataset.i,1);render();toast('Fixed. Check the result in the document.')}
+ else if(!(await locate(x.q)))toast('Could not find that text in the document.')}catch(err){toast(err.message)}});
+
+async function scan(){
+ const text=await docText(),T=TYPES[$('#type').value],law=store.get('law','bnss'),style=store.get('style','hence');
+ ISSUES=[];const add=(s,m,o={})=>ISSUES.push({s,m,...o}),need=(re,m,s='e')=>{if(!re.test(text))add(s,m)};
+ if(text.trim().length<80){add('i','The document is almost empty. Insert a template from the Draft tab first.');return render()}
+ need(/IN THE (?:HIGH )?COURT/i,'Court heading is missing (IN THE HIGH COURT OF JUDICATURE AT BOMBAY, BENCH AT AURANGABAD).');
+ need(T.t,T.tm);
+ need(/\b(?:Petitioner|Appellant|Applicant|Caveator)s?\b/i,'Status of the first party is not stated (Petitioner, Appellant or Applicant).');
+ need(/\bRespondents?\b/i,'Respondent(s) not stated.');
+ need(/^\s*\d+[\.\)]/m,'Paragraphs are not numbered 1, 2, 3 ...','w');
+ if(!T.noGrounds){
+  need(/FACTS/i,'No FACTS heading found.','w');
+  need(/GROUNDS/i,'No GROUNDS heading found.','w');
+  need(/^\s*(?:\d+[\.\)]\s*)?That\b/m,'Grounds should begin with "That ...".','w')}
+ if(style=='hence'){
+  if(!/HENCE IT IS PRAYED THAT/i.test(text))add('e','Prayer missing: it should open with "HENCE IT IS PRAYED THAT :-".');
+  else if(!/HENCE IT IS PRAYED THAT[\s\S]*?^\s*A\s*[\.\)]/im.test(text))add('w','Prayer reliefs should be lettered A., B., C. after "HENCE IT IS PRAYED THAT :-".')}
+ else if(!/prayed/i.test(text))add('e','Prayer clause is missing ("It is, therefore, most respectfully prayed ...").');
+ if(T.ver)need(/verif|solemnly affirm/i,'Verification clause is missing.');
+ need(/Advocate/i,'Advocate block is missing (Through, Advocate, Enrolment No.).');
+ need(/Place\s*:/i,'Place is missing at the end.','w');need(/Date\s*:/i,'Date is missing at the end.','w');
+ if(T.other)need(/\b(?:not|no)\b[^.]{0,60}\b(?:other|similar|earlier|previous)\b[^.]{0,60}\b(?:petition|matter|proceeding|application)/i,'Formal para missing: no other petition or matter filed on the same subject.','w');
+ if(!/caveat/i.test(text)&&$('#type').value!='caveat')add('i','Add the caveat status para (whether a caveat notice was received).');
+ if(/Annexure/i.test(text)&&!/\bINDEX\b/i.test(text))add('w','Annexures are referred to but there is no INDEX.');
+ if(/[\u0900-\u097F]/.test(text)&&!/translat/i.test(text))add('w','Marathi text found: add the para stating that English translations of Marathi documents are annexed.');
+ (T.x||[]).forEach(([re,m])=>need(re,m,'i'));
+ // law references
+ const seen=new Set(),rx=/(?:Sections?|Sec\.?|S\.)\s*(\d+[A-Z]?(?:\(\d+\))?)[^.\n]{0,50}?\b(Cr\.?\s?P\.?\s?C\.?|Code of Criminal Procedure|I\.?P\.?C\.?|Indian Penal Code)/gi;
+ let m;while((m=rx.exec(text))){const num=m[1].toUpperCase(),crpc=/^c/i.test(m[2]),map=crpc?CRPC:IPC;
+  if(law=='bnss'&&map[num]&&!seen.has(m[0])){seen.add(m[0]);add('w',`Section ${num} ${crpc?'CrPC':'IPC'} corresponds to Section ${map[num]} ${crpc?'BNSS':'BNS'}. Use the new Act for matters filed after 1 July 2024, and verify the number and sub-section against the Act.`,{q:m[0]})}}
+ if(law=='crpc'&&/BNSS|Bharatiya Nagarik|\bBNS\b/.test(text))add('i','The draft mentions BNSS/BNS but Settings is set to CrPC/IPC.');
+ // party terms
+ [['Petitioner','Appellant','Applicant'],['Respondent','Opponent','Non-applicant']].forEach(g=>{const f=g.filter(w=>new RegExp('\\b'+w+'s?\\b').test(text));if(f.length>1)add('i',`Different terms used for one side: ${f.join(', ')}. Use one term throughout unless they are different proceedings.`)});
+ // phrases
+ PHRASES.forEach(([re,rp,why])=>{const v=[...new Set(text.match(re)||[])];v.forEach(x=>{const r=rp&&(/^[A-Z]/.test(x)&&/^[a-z]/.test(rp)?rp[0].toUpperCase()+rp.slice(1):rp);
+  add('w',rp?`${why}: "${x}" should be "${x.replace(re,rp)}".`:`${why}.`,{q:x,fix:rp?()=>replaceAll(x,x.replace(new RegExp(re.source,re.flags.replace('g','')),rp)):null})})});
+ render()}
+$('#scan').onclick=()=>scan().catch(e=>toast(e.message));
+
+$('#gram').onclick=async()=>{try{
+ let sel=await selText(),src=sel.trim()?sel:await docText();if(src.length>18000){src=src.slice(0,18000);toast('Only the first 18,000 characters were checked.')}
+ const {t}=mask(src);toast('Checking grammar...');const ms=await langtool(t);let n=0;
+ ms.forEach(x=>{const bad=t.substr(x.offset,x.length);if(/[\[\]]/.test(bad)||/[\r\n]/.test(x.context.text)||x.context.text.length>240)return;
+  const r=x.replacements[0]?.value,cx=x.context.text,fixed=r!=null?cx.slice(0,x.context.offset)+r+cx.slice(x.context.offset+x.context.length):null;
+  ISSUES.push({s:'w',m:`Grammar: ${x.message}${r!=null?` Suggested: "${r}".`:''}`,q:cx,fix:fixed?()=>replaceAll(cx,fixed):null});n++});
+ render();toast(n?`${n} grammar points found.`:'No grammar issues found.')}catch(e){toast(e.message)}};
+
+$('#fmt').onclick=()=>Word.run(async c=>{const sz=+store.get('size','13'),ps=c.document.body.paragraphs;ps.load('items');await c.sync();
+ ps.items.forEach(p=>{p.font.name='Times New Roman';p.font.size=sz;p.lineSpacing=Math.round(sz*1.15*1.5*2)/2});await c.sync();toast(`Set Times New Roman ${sz}, 1.5 line spacing. Set margins in Layout (1.5 inch left).`)}).catch(e=>toast(e.message));
+
+/* ---------- Draft: clauses ---------- */
+const CL={
+ cause:()=>'IN THE HIGH COURT OF JUDICATURE AT BOMBAY\nBENCH AT AURANGABAD\n\n[WRIT PETITION / CRIMINAL APPLICATION / APPEAL] NO. ____ OF 20__\n\n[Name of Petitioner], age [__], occupation [__], R/o [address]\t...PETITIONER\n\nVERSUS\n\n[Name of Respondent(s)], age/description [__], R/o [address]\t...RESPONDENT(S)',
+ title:()=>TITLES(store.get('law','bnss'))[$('#type').value],
+ facts:()=>'FACTS\n\n1. That [fact, with date and annexure reference].\n\n2. That [fact].',
+ grounds:()=>'GROUNDS\n\n1. That [ground].\n\n2. That [ground].\n\n3. That in the facts and circumstances stated above, [concluding ground].',
+ other:()=>'That the Petitioner states that he has not filed any other petition, application or proceeding before this Hon\'ble Court or any other Court touching the subject matter of the present petition. [Confirm this is true.]',
+ caveat:()=>'That [a caveat notice has / no caveat notice has] been received in this matter. [State the caveat status.]',
+ transl:()=>'That the documents at Annexure [__] are in Marathi, and their true English translations are annexed herewith at Annexure [__].',
+ prayer:()=>store.get('style','hence')=='hence'?'HENCE IT IS PRAYED THAT :-\n\nA. [relief 1];\n\nB. [relief 2];\n\nC. any other order as this Hon\'ble Court deems fit in the interest of justice.':'It is, therefore, most respectfully prayed that this Hon\'ble Court may be pleased to:\n\n(a) [relief 1];\n\n(b) [relief 2];\n\n(c) pass any other order as this Hon\'ble Court deems fit in the interest of justice.',
+ verif:()=>'VERIFICATION\n\nI, [name], the [Petitioner] above-named, do hereby verify that the contents of paras [__] are true to my personal knowledge and the contents of paras [__] are based on legal advice, which I believe to be true. No part of this is false and nothing material has been concealed.\n\nVerified at [place] on this [__] day of [month], [year].\n\nDeponent',
+ adv:()=>'Place: [city]\nDate: [date]\n\nThrough:\n[Advocate name]\nAdvocate for the [Petitioner]\nEnrolment No. [no.]\nOffice: [address]\nMobile: [no.]\nEmail: [id]',
+ index:()=>'INDEX\n\nSr. No.\tDescription of Annexure\tPage No.\n1\tCopy of [document] dated [date]\t[__]',
+ syn:()=>'SYNOPSIS OF DATES\n\nSr.\tDate\tEvent\tAnnexure\n1\t[dd-mm-yyyy]\t[event]\tAnnexure A'
+};
+const LABELS={cause:'Cause title',title:'Document title',facts:'Facts',grounds:'Grounds',other:'No other matter para',caveat:'Caveat status para',transl:'Marathi translation para',prayer:'Prayer',verif:'Verification',adv:'Advocate block',index:'Index',syn:'Synopsis of dates'};
+$('#clauses').innerHTML=Object.keys(LABELS).map(k=>`<button data-c="${k}">${LABELS[k]}</button>`).join('');
+$('#clauses').onclick=e=>{const b=e.target.closest('button');if(b)put(CL[b.dataset.c]()).then(()=>toast(`${LABELS[b.dataset.c]} inserted.`)).catch(x=>toast(x.message))};
+$('#skel').onclick=()=>{const T=TYPES[$('#type').value],k=$('#type').value;
+ const parts=[CL.cause(),CL.title()];
+ if(!T.noGrounds)parts.push(CL.facts(),CL.grounds());
+ if(T.other)parts.push(CL.other());parts.push(CL.caveat());if(k!='caveat')parts.push(CL.transl());
+ parts.push(CL.prayer());if(T.ver)parts.push(CL.verif());parts.push(CL.adv());
+ put(parts.join('\n\n')).then(()=>toast('Skeleton inserted. Delete any para that does not apply.')).catch(e=>toast(e.message))};
+
+/* ---------- AI ---------- */
+$('#run').onclick=async()=>{try{
+ const sel=await selText();if(!sel.trim())throw new Error('Select the text in the document first.');
+ const {t,map}=mask(sel);toast('Working...');const out=await gemini(t,SYS+' '+MODES[$('#mode').value]);
+ $('#out').value=unmask(out.trim(),map);toast('Done. Read it before using it.')}catch(e){toast(e.message)}};
+$('#repl').onclick=()=>Word.run(async c=>{if(!$('#out').value.trim())return;c.document.getSelection().insertText($('#out').value,'Replace');await c.sync()}).catch(e=>toast(e.message));
+$('#below').onclick=()=>Word.run(async c=>{if(!$('#out').value.trim())return;c.document.getSelection().insertParagraph($('#out').value,'After');await c.sync()}).catch(e=>toast(e.message));
+
+/* ---------- Settings, tabs, startup ---------- */
+$('#type').innerHTML=Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+$('#type').value=store.get('type','writ');$('#type').onchange=e=>store.set('type',e.target.value);
+[['law','bnss'],['style','hence'],['size','13'],['key',''],['model',''],['names','']].forEach(([k,d])=>{const el=$('#'+k);el.value=store.get(k,d);el.addEventListener('change',()=>{store.set(k,el.value);toast('Saved.')})});
+$('#redact').checked=store.get('redact','1')=='1';$('#redact').onchange=e=>store.set('redact',e.target.checked?'1':'0');
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.tab).classList.add('on')};
+Office.onReady(i=>{if(i.host!==Office.HostType.Word)toast('Open this add-in inside Word.')});
+</script>
+</body>
+</html>
