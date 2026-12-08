@@ -6,46 +6,116 @@
 <title>LexWrite Legal</title>
 <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
 <style>
-:root{--ink:#1d2433;--paper:#fbfaf9;--wine:#7a2e3a;--line:#ddd8d2;--mute:#666b78;--e:#b42318;--w:#a86a0a;--i:#3a6ea5}
+:root{
+  --ink:#1d2433;--paper:#fbfaf9;--wine:#7a2e3a;--wine-d:#5e222c;--line:#ddd8d2;
+  --mute:#666b78;--e:#b42318;--w:#a86a0a;--i:#3a6ea5;--ok:#2c6b3f;--card:#fff;
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.45 "Segoe UI",system-ui,sans-serif}
-header{padding:14px 14px 10px;border-bottom:2px solid var(--wine)}
-h1{margin:0;font:700 21px Georgia,serif;letter-spacing:.2px}
-header p{margin:2px 0 0;color:var(--mute);font-size:12px}
-nav{display:flex;border-bottom:1px solid var(--line)}
-nav button{flex:1;padding:9px 4px;background:none;border:0;border-bottom:3px solid transparent;font:inherit;color:var(--mute);cursor:pointer}
+header{padding:12px 14px 10px;border-bottom:2px solid var(--wine);display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+header .brand{min-width:0}
+h1{margin:0;font:700 20px Georgia,serif;letter-spacing:.2px}
+header p{margin:2px 0 0;color:var(--mute);font-size:11.5px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:999px;padding:3px 9px;font-size:11px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:#b8bec9}
+.pill.live{border-color:#9bd3ae;background:#eef9f2;color:var(--ok);font-weight:600}
+.pill.live .dot{background:var(--ok);box-shadow:0 0 0 2px rgba(44,107,63,.2)}
+nav{display:flex;border-bottom:1px solid var(--line);background:#fff}
+nav button{flex:1;padding:9px 3px;background:none;border:0;border-bottom:3px solid transparent;font:inherit;font-size:12.5px;color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
 nav button.on{color:var(--wine);border-bottom-color:var(--wine);font-weight:600}
-section{display:none;padding:12px 14px 24px}
+.nbadge{background:var(--wine);color:#fff;border-radius:999px;padding:0 5px;font-size:10px;line-height:15px;display:none}
+.nbadge.show{display:inline-block}
+section{display:none;padding:12px 14px 26px}
 section.on{display:block}
 label{display:block;margin:10px 0 3px;font-weight:600;font-size:12px}
+label.chk{display:flex;align-items:center;gap:7px;margin:8px 0;font-weight:400;cursor:pointer}
+label.chk input{width:auto;margin:0}
 select,input,textarea{width:100%;padding:7px;border:1px solid var(--line);border-radius:4px;background:#fff;font:inherit;color:inherit}
-textarea{min-height:110px;resize:vertical;font-family:Georgia,serif;font-size:13px}
-button.b{padding:8px 12px;border:1px solid var(--wine);background:var(--wine);color:#fff;border-radius:4px;font:inherit;cursor:pointer;margin:8px 6px 0 0}
+textarea{min-height:96px;resize:vertical;font-family:Georgia,serif;font-size:13px}
+button.b{padding:7px 11px;border:1px solid var(--wine);background:var(--wine);color:#fff;border-radius:4px;font:inherit;font-size:12.5px;cursor:pointer;margin:8px 5px 0 0}
+button.b:hover{background:var(--wine-d)}
+button.b:disabled{opacity:.5;cursor:not-allowed}
 button.b.g{background:#fff;color:var(--wine)}
+button.b.g:hover{background:#f7f1f2}
+button.b.sm{padding:4px 8px;font-size:11.5px;margin:4px 4px 0 0}
+button.b.ok{background:var(--ok);border-color:var(--ok)}
+button.b.ok:hover{background:#235532}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--i);outline-offset:1px}
 ul{list-style:none;margin:10px 0 0;padding:0}
-li{border-left:4px solid var(--line);padding:6px 8px;margin:0 0 8px;background:#fff;border-radius:0 4px 4px 0}
-li.e{border-color:var(--e)}li.w{border-color:var(--w)}li.i{border-color:var(--i)}
-li p{margin:0 0 4px}
-li button{font:inherit;font-size:12px;padding:2px 9px;margin-right:6px;border:1px solid var(--line);background:var(--paper);border-radius:3px;cursor:pointer}
-.sum{font-weight:600;margin:12px 0 0}.ok{color:#2c6b3f}
+li.iss{border-left:4px solid var(--line);padding:7px 9px;margin:0 0 8px;background:#fff;border-radius:0 4px 4px 0;border-top:1px solid #efece8;border-right:1px solid #efece8;border-bottom:1px solid #efece8}
+li.iss.e{border-left-color:var(--e)}li.iss.w{border-left-color:var(--w)}li.iss.i{border-left-color:var(--i)}
+li.iss p{margin:0 0 5px}
+.act-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;align-items:center}
+.btn-xs{font:inherit;font-size:11.5px;padding:3px 8px;border:1px solid var(--line);background:var(--paper);border-radius:3px;cursor:pointer;color:var(--ink)}
+.btn-xs:hover{border-color:var(--wine);color:var(--wine)}
+.btn-xs.pri{background:var(--wine);border-color:var(--wine);color:#fff}
+.btn-xs.pri:hover{background:var(--wine-d);color:#fff}
+.btn-xs.ok{background:#eef9f2;border-color:#9bd3ae;color:var(--ok);font-weight:600}
+.btn-xs.ok:hover{background:var(--ok);color:#fff}
+.btn-xs.warn{background:#fff7ed;border-color:#f3c68f;color:#9a4d06}
+.sum{font-weight:600;margin:12px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ok{color:var(--ok)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-.grid button{padding:8px 6px;border:1px solid var(--line);background:#fff;border-radius:4px;font:inherit;cursor:pointer}
+.grid button{padding:8px 6px;border:1px solid var(--line);background:#fff;border-radius:4px;font:inherit;font-size:12px;cursor:pointer;text-align:left}
 .grid button:hover{border-color:var(--wine)}
-.note{color:var(--mute);font-size:12px;margin-top:10px}
-#msg{position:sticky;bottom:0;padding:7px 14px;background:var(--ink);color:#fff;font-size:12px;display:none}
+.note{color:var(--mute);font-size:11.5px;margin-top:8px;line-height:1.4}
+.hr{border:0;border-top:1px solid var(--line);margin:14px 0 8px}
+
+/* Diff & Verification cards */
+.diff-box{background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 9px;font:12.5px/1.52 Georgia,serif;white-space:pre-wrap;word-break:break-word;margin-top:6px;max-height:220px;overflow:auto}
+.diff-inline{background:#faf8f5;border:1px dashed var(--line);border-radius:3px;padding:5px 7px;font:12px/1.45 Georgia,serif;white-space:pre-wrap;word-break:break-word;margin:4px 0}
+del.d-del{background:#fde8e8;color:#9b1c1c;text-decoration:line-through;padding:0 2px;border-radius:2px}
+ins.d-ins{background:#def7ec;color:#03543f;text-decoration:none;border-bottom:1.5px solid #057a55;padding:0 2px;border-radius:2px}
+.seg-tabs{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.seg-tabs button{border:0;background:#fff;padding:3px 9px;font:inherit;font-size:11.5px;color:var(--mute);cursor:pointer}
+.seg-tabs button.on{background:var(--wine);color:#fff;font-weight:600}
+
+.card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--i);border-radius:4px;padding:8px 9px;margin:8px 0}
+.card.accepted{border-left-color:var(--ok);background:#fafdfb}
+.card.rejected{border-left-color:#c2c7d0;opacity:.72}
+.card.held{border-left-color:var(--w);background:#fffdf8}
+.card.spelling,.card.grammar{border-left-color:var(--w)}
+.card.construction{border-left-color:var(--i)}
+.card.enhancement{border-left-color:var(--wine)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;flex-wrap:wrap}
+.tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;background:#eef2f7;color:#334155}
+.tag.pending{background:#e8f1fb;color:#1e4e8c}
+.tag.accepted{background:#def7ec;color:#03543f}
+.tag.rejected{background:#eceef2;color:#525866}
+.tag.held{background:#fef3c7;color:#92400e}
+.tag.spelling,.tag.grammar{background:#fef3c7;color:#92400e}
+.tag.construction{background:#e8f1fb;color:#1e4e8c}
+.tag.enhancement{background:#f7e6ea;color:var(--wine)}
+
+.qbar{background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 9px;margin-top:10px}
+.qbar-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:600}
+.qstats{font-size:11.5px;color:var(--mute);margin-top:3px}
+
+/* Live pane */
+.live-box{background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 9px;margin-top:8px}
+.live-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--mute);flex-wrap:wrap}
+.live-preview{margin:6px 0 0;font:12.5px/1.45 Georgia,serif;color:var(--ink);max-height:76px;overflow:auto;background:var(--paper);padding:6px;border-radius:3px;border:1px solid #ece8e2;white-space:pre-wrap}
+.live-status{font-size:11.5px;color:var(--i);margin-top:6px;min-height:16px}
+.next-item{background:#fff;border:1px solid var(--line);border-radius:4px;padding:7px 9px;margin:6px 0;font:12.5px/1.45 Georgia,serif}
+.subhead{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--mute);margin:12px 0 4px;display:flex;align-items:center;justify-content:space-between}
+
+#msg{position:sticky;bottom:0;padding:7px 14px;background:var(--ink);color:#fff;font-size:12px;display:none;z-index:20}
 @media (prefers-reduced-motion:no-preference){nav button{transition:color .15s}}
 </style>
 </head>
 <body>
 <header>
-  <h1>LexWrite</h1>
-  <p>High Court drafting, Bombay Bench at Aurangabad. English.</p>
+  <div class="brand">
+    <h1>LexWrite</h1>
+    <p>High Court drafting, Bombay Bench at Aurangabad. English.</p>
+  </div>
+  <button class="pill" id="livePill" title="Open Live Drafting Assistant"><span class="dot"></span><span id="livePillTxt">Live: Off</span></button>
 </header>
 <nav>
   <button class="on" data-tab="check">Check</button>
   <button data-tab="draft">Draft</button>
-  <button data-tab="ai">AI</button>
+  <button data-tab="live">Live <span class="nbadge" id="bLive">0</span></button>
+  <button data-tab="ai">AI <span class="nbadge" id="bVerify">0</span></button>
   <button data-tab="set">Settings</button>
 </nav>
 
@@ -56,13 +126,37 @@ li button{font:inherit;font-size:12px;padding:2px 9px;margin-right:6px;border:1p
   <button class="b g" id="gram">Grammar (English)</button>
   <button class="b g" id="fmt">Auto-format</button>
   <div id="res"></div>
-  <p class="note">Checks structure, prayer style, legal phrasing, party terms and CrPC/IPC references. Grammar sends text to LanguageTool (free); sensitive details are masked first.</p>
+  <p class="note">Checks structure, prayer style, legal phrasing, spelling, repeated words, party terms and CrPC/IPC references. Grammar sends text to LanguageTool (free); sensitive details are masked first.</p>
 </section>
 
 <section id="draft">
   <button class="b" id="skel">Insert full skeleton</button>
   <div class="grid" id="clauses"></div>
+  <div class="subhead"><span>Quick court phrases (at cursor)</span></div>
+  <div class="grid" id="phrasesGrid"></div>
   <p class="note">Text goes in at the cursor. Fill every [BRACKET] yourself; nothing here is a fact about your case.</p>
+</section>
+
+<section id="live">
+  <label class="chk"><input type="checkbox" id="liveOn"> <span><strong>Live drafting assist</strong> (watch active paragraph as you type or move cursor)</span></label>
+  <label class="chk"><input type="checkbox" id="liveAiOn"> <span>Auto-suggest AI sentence construction &amp; enhancements on pause</span></label>
+  <div class="act-row">
+    <button class="b sm" id="liveRefresh">Check active paragraph</button>
+    <button class="b g sm" id="liveAiNow">Enhance with AI</button>
+    <button class="b g sm" id="liveNextBtn">Suggest next line</button>
+    <button class="b g sm" id="liveUndo" style="display:none">Undo last edit</button>
+  </div>
+  <div class="live-status" id="liveStatus">Turn on Live drafting assist or click "Check active paragraph".</div>
+  <div class="live-box" id="liveParaBox" style="display:none">
+    <div class="live-meta">
+      <span id="liveParaMeta">Active paragraph</span>
+      <label class="chk" style="margin:0"><input type="checkbox" id="liveTrack"> <span>Track changes</span></label>
+    </div>
+    <div class="live-preview" id="livePreview"></div>
+  </div>
+  <div id="liveResults"></div>
+  <div id="liveNextBox"></div>
+  <p class="note">Instant rules &amp; LanguageTool grammar/spelling run free without using Gemini quota. AI sentence construction &amp; enhancements require a Gemini key in Settings and cache results per paragraph.</p>
 </section>
 
 <section id="ai">
@@ -75,23 +169,48 @@ li button{font:inherit;font-size:12px;padding:2px 9px;margin-right:6px;border:1p
     <option value="grounds">Draft grounds from rough notes</option>
     <option value="marathi">Translate to legal Marathi</option>
     <option value="english">Translate to legal English</option>
+    <option value="custom">Custom instruction (type below)</option>
   </select>
+  <div id="customWrap" style="display:none">
+    <label for="customPrompt">Custom instruction</label>
+    <input id="customPrompt" placeholder="e.g. Emphasize parity with co-accused and clean up sentence flow">
+  </div>
   <button class="b" id="run">Rewrite selection</button>
-  <label for="out">Result</label>
-  <textarea id="out" placeholder="The suggestion appears here. Read it before using it."></textarea>
-  <button class="b" id="repl">Replace selection</button>
-  <button class="b g" id="below">Insert below</button>
+
+  <div id="selResultWrap" style="display:none">
+    <div class="subhead">
+      <span>Preview changes before applying</span>
+      <div class="seg-tabs" id="selViewTabs">
+        <button type="button" class="on" data-v="diff">Diff</button>
+        <button type="button" data-v="edit">Edit</button>
+      </div>
+    </div>
+    <div class="diff-box" id="selDiff"></div>
+    <textarea id="out" style="display:none;margin-top:6px" placeholder="The suggestion appears here. Read it before using it."></textarea>
+    <div class="act-row">
+      <button class="b sm" id="repl">Accept &amp; Replace</button>
+      <button class="b g sm" id="below">Insert below</button>
+      <button class="b g sm" id="discardSel">Discard</button>
+    </div>
+  </div>
   <p class="note">AI can misstate law. Verify every section and citation against the Act or a judgment before filing.</p>
-  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0 4px">
+
+  <div class="hr"></div>
   <label for="lvl">Refine the whole draft</label>
   <select id="lvl">
     <option value="simple">Polish and simplify (recommended)</option>
     <option value="light">Light polish only</option>
     <option value="short">Shorter and plainer</option>
   </select>
-  <button class="b" id="refine">Refine draft</button>
-  <button class="b g" id="stop">Stop</button>
-  <p class="note" id="rprog">Works paragraph by paragraph. Every change shows as a tracked change you can accept or reject. Headings, tables, dates and signature lines are left alone. A long draft can take a few minutes on the free limit.</p>
+  <label class="chk"><input type="checkbox" id="verifyMode" checked> <span>Verify each change in this side window before applying (recommended)</span></label>
+  <label class="chk"><input type="checkbox" id="trackMode"> <span>Record accepted changes as Word Track Changes</span></label>
+  <div class="act-row">
+    <button class="b sm" id="refine">Refine draft</button>
+    <button class="b g sm" id="stop">Stop</button>
+  </div>
+  <p class="note" id="rprog">Works paragraph by paragraph. In side-window verification mode, nothing in your document changes until you inspect the diff and click Accept. Headings, tables, dates and signature lines are left alone.</p>
+
+  <div id="verifyArea"></div>
 </section>
 
 <section id="set">
@@ -110,18 +229,82 @@ li button{font:inherit;font-size:12px;padding:2px 9px;margin-right:6px;border:1p
   <label for="key">Gemini API key (free, from Google AI Studio)</label>
   <input id="key" type="password" autocomplete="off">
   <label for="model">Gemini model name</label>
-  <input id="model" placeholder="gemini-2.0-flash">
+  <input id="model" placeholder="gemini-3.8-flash">
+  <div class="act-row">
+    <button class="b g sm" id="testKey">Test Gemini connection</button>
+    <span class="note" id="testKeyRes" style="margin:0"></span>
+  </div>
   <label for="names">Names to hide before sending (comma separated)</label>
   <input id="names" placeholder="Client name, opponent name">
-  <label><input type="checkbox" id="redact" style="width:auto"> Mask phone, email, Aadhaar and PAN numbers before sending</label>
+  <label class="chk"><input type="checkbox" id="redact"> <span>Mask phone, email, Aadhaar and PAN numbers before sending</span></label>
   <p class="note">The key is stored only in this add-in on your computer. Free tiers have daily limits and their data terms can change, so check them before sending confidential matter.</p>
 </section>
 <div id="msg" role="status"></div>
 
 <script>
-const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const store={get:(k,d)=>{try{return localStorage.getItem('lw_'+k)??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem('lw_'+k,v)}catch{}}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get:(k,d)=>{try{const v=localStorage.getItem('lw_'+k);return v===null?d:v}catch{return d}},set:(k,v)=>{try{localStorage.setItem('lw_'+k,v)}catch{}}};
 function toast(t){const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.display='none',4500)}
+function switchTab(tab){
+  $$('nav button,section').forEach(x=>x.classList.remove('on'));
+  const nb=document.querySelector(`nav button[data-tab="${tab}"]`),sec=$('#'+tab);
+  if(nb)nb.classList.add('on');if(sec)sec.classList.add('on');
+}
+
+/* ---------- Word-level Diff Engine ---------- */
+function tokenizeDiff(s){
+  return (s||'').match(/[A-Za-z0-9_'\u0900-\u097F]+|\s+|[^\sA-Za-z0-9_'\u0900-\u097F]/g)||[];
+}
+function diffOps(oldStr,newStr){
+  if(oldStr===newStr)return[{op:'eq',t:oldStr}];
+  let A=tokenizeDiff(oldStr),B=tokenizeDiff(newStr);
+  let p=0;while(p<A.length&&p<B.length&&A[p]===B[p])p++;
+  let sA=A.length-1,sB=B.length-1;
+  while(sA>=p&&sB>=p&&A[sA]===B[sB]){sA--;sB--}
+  const midA=A.slice(p,sA+1),midB=B.slice(p,sB+1);
+  if(midA.length*midB.length>350000){
+    const sents=x=>(x||'').match(/[^.!?\n]+[.!?\n]*\s*/g)||[x];
+    A=sents(oldStr);B=sents(newStr);p=0;while(p<A.length&&p<B.length&&A[p]===B[p])p++;
+    sA=A.length-1;sB=B.length-1;while(sA>=p&&sB>=p&&A[sA]===B[sB]){sA--;sB--}
+    return computeLcsOps(A.slice(0,p),A.slice(p,sA+1),B.slice(p,sB+1),A.slice(sA+1));
+  }
+  return computeLcsOps(A.slice(0,p),midA,midB,A.slice(sA+1));
+}
+function computeLcsOps(pref,a,b,suff){
+  const m=a.length,n=b.length,ops=[];
+  if(pref.length)ops.push({op:'eq',t:pref.join('')});
+  if(m===0&&n===0){if(suff.length)ops.push({op:'eq',t:suff.join('')});return ops}
+  if(m===0){ops.push({op:'ins',t:b.join('')});if(suff.length)ops.push({op:'eq',t:suff.join('')});return ops}
+  if(n===0){ops.push({op:'del',t:a.join('')});if(suff.length)ops.push({op:'eq',t:suff.join('')});return ops}
+  if(m*n>350000){ops.push({op:'del',t:a.join('')},{op:'ins',t:b.join('')});if(suff.length)ops.push({op:'eq',t:suff.join('')});return ops}
+  const dp=Array.from({length:m+1},()=>new Int32Array(n+1));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)dp[i][j]=a[i]===b[j]?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
+  let i=0,j=0;const raw=[];
+  while(i<m&&j<n){
+    if(a[i]===b[j]){raw.push({op:'eq',t:a[i++]});j++}
+    else if(dp[i+1][j]>=dp[i][j+1])raw.push({op:'del',t:a[i++]});
+    else raw.push({op:'ins',t:b[j++]});
+  }
+  while(i<m)raw.push({op:'del',t:a[i++]});
+  while(j<n)raw.push({op:'ins',t:b[j++]});
+  for(const r of raw){
+    const prev=ops[ops.length-1];
+    if(prev&&prev.op===r.op)prev.t+=r.t;else ops.push({...r});
+  }
+  if(suff.length){
+    const prev=ops[ops.length-1],st=suff.join('');
+    if(prev&&prev.op==='eq')prev.t+=st;else ops.push({op:'eq',t:st});
+  }
+  return ops;
+}
+function diffHtml(oldStr,newStr){
+  return diffOps(oldStr,newStr).map(o=>{
+    if(o.op==='del')return`<del class="d-del">${esc(o.t)}</del>`;
+    if(o.op==='ins')return`<ins class="d-ins">${esc(o.t)}</ins>`;
+    return esc(o.t);
+  }).join('');
+}
 
 /* ---------- Core: document types ---------- */
 const TYPES={
@@ -148,12 +331,20 @@ const TITLES=l=>({
 const CRPC={'482':'528','438':'482','437':'480','439':'483','154':'173','173':'193','164':'183','161':'180','313':'351','397':'438','389':'430','125':'144','41A':'35(3)','197':'218','156(3)':'175(3)'};
 const IPC={'302':'103','304':'105','304B':'80','307':'109','323':'115','354':'74','376':'64','379':'303','406':'316','420':'318','498A':'85','504':'352','506':'351','34':'3(5)','120B':'61'};
 
-/* ---------- Core: legal phrase rules ---------- */
+/* ---------- Core: legal phrase & spelling rules ---------- */
 const PHRASES=[
  [/\bnull and void\b/gi,'void','Redundant pair'],[/\beach and every\b/gi,'every','Redundant pair'],
- [/\bdue to the fact that\b/gi,'because','Wordy'],[/\bat this point in time\b/gi,'now','Wordy'],[/\bin order to\b/gi,'to','Wordy'],
+ [/\bdue to the fact that\b/gi,'because','Wordy'],[/\bat this point in time\b/gi,'now','Wordy'],
+ [/\bin order to\b/gi,'to','Wordy'],[/\bfor the reason that\b/gi,'because','Wordy'],
+ [/\bin the event that\b/gi,'if','Wordy'],[/\bwith a view to\b/gi,'to','Wordy'],
  [/\b(?:honourable|honorable|Honble|Hon\.ble)\b/gi,"Hon'ble",'Use Hon\'ble consistently'],
- [/\b(?:petetioner|petioner)(s?)\b/gi,'Petitioner$1','Spelling'],[/\brespondant(s?)\b/gi,'Respondent$1','Spelling'],
+ [/\b(?:petetioner|petioner|petitoner)(s?)\b/gi,'Petitioner$1','Spelling'],
+ [/\brespondant(s?)\b/gi,'Respondent$1','Spelling'],
+ [/\bjudgement(s?)\b/gi,'judgment$1','Legal spelling (prefer "judgment")'],
+ [/\baffadavit(s?)\b/gi,'affidavit$1','Spelling'],
+ [/\bannexrue(s?)\b|\banexure(s?)\b/gi,'Annexure$1$2','Spelling'],
+ [/\bmaintainibility\b|\bmaintainablity\b/gi,'maintainability','Spelling'],
+ [/\bjurisdication\b/gi,'jurisdiction','Spelling'],
  [/\bprima[-\s]?facie\b(?<!prima facie)/gi,'prima facie','Latin term'],[/\bsub[-]?judice\b/gi,'sub judice','Latin term'],
  [/\bex[-]?parte\b/gi,'ex parte','Latin term'],[/\bbona[-]?fide\b/gi,'bona fide','Latin term'],[/\bmala[-]?fide\b/gi,'mala fide','Latin term'],
  [/\band\/or\b/gi,null,'Ambiguous "and/or": choose one']
@@ -165,6 +356,30 @@ const selText=()=>Word.run(async c=>{const s=c.document.getSelection();s.load('t
 const replaceAll=(f,r)=>Word.run(async c=>{const x=c.document.body.search(f.slice(0,250),{matchCase:false});x.load('items');await c.sync();x.items.forEach(i=>i.insertText(r,'Replace'));await c.sync();return x.items.length});
 const locate=f=>Word.run(async c=>{const x=c.document.body.search(f.slice(0,250));x.load('items');await c.sync();if(x.items.length)x.items[0].select();await c.sync();return x.items.length});
 const put=t=>Word.run(async c=>{c.document.getSelection().insertText(t+'\n','End');await c.sync()});
+async function locateParagraph(idx,orig){
+  return Word.run(async c=>{
+    const ps=c.document.body.paragraphs;ps.load('items/text');await c.sync();
+    let target=null;
+    if(idx>=0&&idx<ps.items.length&&ps.items[idx].text.trim()===orig)target=ps.items[idx];
+    else target=ps.items.find(p=>p.text.trim()===orig)||null;
+    if(target){target.select();await c.sync();return true}
+    return false;
+  });
+}
+async function replaceParagraphSafe(idx,orig,nextText,track){
+  return Word.run(async c=>{
+    const ps=c.document.body.paragraphs;ps.load('items/text');c.document.load('changeTrackingMode');await c.sync();
+    let foundIdx=-1;
+    if(idx>=0&&idx<ps.items.length&&ps.items[idx].text.trim()===orig)foundIdx=idx;
+    else foundIdx=ps.items.findIndex(p=>p.text.trim()===orig);
+    if(foundIdx<0)return{ok:false,reason:'missing'};
+    const prev=c.document.changeTrackingMode;
+    if(track){try{c.document.changeTrackingMode='TrackAll'}catch{}}
+    try{ps.items[foundIdx].insertText(nextText,'Replace');await c.sync()}
+    finally{if(track){try{c.document.changeTrackingMode=prev}catch{}}await c.sync()}
+    return{ok:true,idx:foundIdx};
+  });
+}
 
 /* ---------- Privacy: mask before any cloud call ---------- */
 function mask(t){
@@ -175,17 +390,42 @@ function mask(t){
 const unmask=(t,map)=>map.reduce((s,[k,v])=>s.split(k).join(v),t);
 
 /* ---------- Free APIs ---------- */
-async function gemini(prompt,sys){
- const key=store.get('key','');if(!key)throw new Error('Add your free Gemini API key in Settings.');
- const u=store.get('model',''),list=u?[u]:['gemini-flash-latest','gemini-3.5-flash-lite'];let last=0;
- for(let a=0;a<list.length*2;a++){const model=list[a%list.length];
-  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:prompt}]}]})});
+function sleepAbort(ms,sig){
+  return new Promise((res,rej)=>{
+    if(sig?.aborted)return rej(new DOMException('Aborted','AbortError'));
+    const id=setTimeout(res,ms);
+    sig?.addEventListener('abort',()=>{clearTimeout(id);rej(new DOMException('Aborted','AbortError'))},{once:true});
+  });
+}
+async function gemini(prompt,sys,opts={}){
+ const key=store.get('key','').trim();if(!key)throw new Error('Add your free Gemini API key in Settings.');
+ const u=store.get('model','').trim(),list=u?[u]:['gemini-flash-latest','gemini-3.8-flash','gemini-3.5-flash-lite'];let last=0;
+ const bodyObj={systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:prompt}]}]};
+ if(opts.json)bodyObj.generationConfig={responseMimeType:'application/json'};
+ for(let a=0;a<list.length*2;a++){
+  if(opts.signal?.aborted)throw new DOMException('Aborted','AbortError');
+  const model=list[a%list.length];
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{
+    method:'POST',signal:opts.signal,
+    headers:{'Content-Type':'application/json','x-goog-api-key':key},
+    body:JSON.stringify(bodyObj)
+  });
   if(r.ok){const j=await r.json();return(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text).join('')}
-  last=r.status;if(![404,429,500,503].includes(last))break;await new Promise(z=>setTimeout(z,2500))}
- throw new Error(`Gemini returned ${last}. Check the key and model name. If the free limit is used up or the service is busy, wait a few minutes.`)}
-async function langtool(text){
- const r=await fetch('https://api.languagetool.org/v2/check',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({text,language:'en-GB'})});
+  last=r.status;if(![404,429,500,503].includes(last))break;await sleepAbort(2200,opts.signal)}
+ const err=new Error(`Gemini returned ${last}. Check the key and model name. If the free limit is used up or the service is busy, wait a few minutes.`);
+ err.status=last;throw err;
+}
+async function langtool(text,signal){
+ const r=await fetch('https://api.languagetool.org/v2/check',{method:'POST',signal,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({text,language:'en-GB'})});
  if(!r.ok)throw new Error(`LanguageTool returned ${r.status}. Try again later.`);return(await r.json()).matches}
+function parseJsonLoose(raw){
+ let s=(raw||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'').trim();
+ try{return JSON.parse(s)}catch{}
+ const m=s.match(/\{[\s\S]*\}|\[[\s\S]*\]/);
+ if(m){try{return JSON.parse(m[0])}catch{}}
+ return null;
+}
+
 const SYS='You are an expert Indian legal drafter (Bombay High Court, Aurangabad Bench practice). Never invent facts, case names, citations or statute sections; mark anything missing as [REQUIRED: ...]. Keep all bracketed placeholders unchanged. Output only the resulting text, with no commentary.';
 const MODES={
  polish:'Polish and simplify: make the language clear, correct and easy to read. Use short sentences and everyday words wherever the legal meaning stays exact. Keep necessary legal terms and Latin maxims. Keep a formal, respectful court tone. Do not change any fact, name, date, number or section.',
@@ -203,11 +443,32 @@ function render(){
  if(!ISSUES.length){el.innerHTML='<p class="sum ok">No issues found by these rules. Still review the draft yourself before filing.</p>';return}
  const o={e:0,w:1,i:2},c={e:0,w:0,i:0};ISSUES.forEach(x=>c[x.s]++);
  ISSUES.sort((a,b)=>o[a.s]-o[b.s]);
- el.innerHTML=`<p class="sum">${c.e} must fix, ${c.w} should fix, ${c.i} notes</p><ul>`+ISSUES.map((x,i)=>`<li class="${x.s}"><p>${esc(x.m)}</p>${x.fix?`<button data-a="fix" data-i="${i}">Fix</button>`:''}${x.q?`<button data-a="find" data-i="${i}">Find</button>`:''}</li>`).join('')+'</ul>'}
+ const fixable=ISSUES.filter(x=>x.fix).length;
+ el.innerHTML=`<div class="sum"><span>${c.e} must fix, ${c.w} should fix, ${c.i} notes</span>${fixable>1?`<button class="btn-xs ok" data-a="fixall">Fix all safe (${fixable})</button>`:''}</div><ul>`+
+  ISSUES.map((x,i)=>`<li class="iss ${x.s}"><p>${esc(x.m)}</p>${x.before&&x.after?`<div class="diff-inline">${diffHtml(x.before,x.after)}</div>`:''}<div class="act-row">${x.fix?`<button class="btn-xs ok" data-a="fix" data-i="${i}">Fix</button>`:''}${x.q?`<button class="btn-xs" data-a="find" data-i="${i}">Locate</button>`:''}</div></li>`).join('')+'</ul>'}
+
 $('#res').addEventListener('click',async e=>{
- const b=e.target.closest('button');if(!b)return;const x=ISSUES[+b.dataset.i];
- try{if(b.dataset.a=='fix'){await x.fix();ISSUES.splice(+b.dataset.i,1);render();toast('Fixed. Check the result in the document.')}
- else if(!(await locate(x.q)))toast('Could not find that text in the document.')}catch(err){toast(err.message)}});
+ const b=e.target.closest('button');if(!b)return;
+ const act=b.dataset.a;
+ try{
+  if(act==='fixall'){
+   let fixed=0;
+   for(let i=ISSUES.length-1;i>=0;i--){
+    if(ISSUES[i].fix){await ISSUES[i].fix();ISSUES.splice(i,1);fixed++}
+   }
+   render();toast(`Applied ${fixed} safe fixes. Review the document.`);
+   return;
+  }
+  const idx=+b.dataset.i,x=ISSUES[idx];if(!x)return;
+  if(act==='fix'){await x.fix();ISSUES.splice(idx,1);render();toast('Fixed. Check the result in the document.')}
+  else if(!(await locate(x.q)))toast('Could not find that text in the document.');
+ }catch(err){toast(err.message)}
+});
+
+function splitSentences(t){
+ const safe=t.replace(/\b(?:Hon'ble|No|Sr|Sec|Art|Dr|Mr|Mrs|Ms|Rs|v|vs|para|dt|dtd|e\.g|i\.e|etc|Cr\.P\.C|I\.P\.C)\./gi,m=>m.replace(/\./g,'§')).replace(/^\s*\d+\./gm,m=>m.replace('.','§'));
+ return safe.split(/(?<=[.!?])\s+/).map(s=>s.replace(/§/g,'.').trim()).filter(Boolean);
+}
 
 async function scan(){
  const text=await docText(),T=TYPES[$('#type').value],law=store.get('law','bnss'),style=store.get('style','hence');
@@ -241,24 +502,52 @@ async function scan(){
  if(law=='crpc'&&/BNSS|Bharatiya Nagarik|\bBNS\b/.test(text))add('i','The draft mentions BNSS/BNS but Settings is set to CrPC/IPC.');
  // party terms
  [['Petitioner','Appellant','Applicant'],['Respondent','Opponent','Non-applicant']].forEach(g=>{const f=g.filter(w=>new RegExp('\\b'+w+'s?\\b').test(text));if(f.length>1)add('i',`Different terms used for one side: ${f.join(', ')}. Use one term throughout unless they are different proceedings.`)});
- // phrases
- PHRASES.forEach(([re,rp,why])=>{const v=[...new Set(text.match(re)||[])];v.forEach(x=>{const r=rp&&(/^[A-Z]/.test(x)&&/^[a-z]/.test(rp)?rp[0].toUpperCase()+rp.slice(1):rp);
-  add('w',rp?`${why}: "${x}" should be "${x.replace(re,rp)}".`:`${why}.`,{q:x,fix:rp?()=>replaceAll(x,x.replace(new RegExp(re.source,re.flags.replace('g','')),rp)):null})})});
+ // phrases & spelling
+ PHRASES.forEach(([re,rp,why])=>{const v=[...new Set(text.match(re)||[])];v.forEach(x=>{
+  const rep=rp?x.replace(new RegExp(re.source,re.flags.replace('g','')),rp):null;
+  add('w',rp?`${why}: "${x}" → "${rep}".`:`${why}.`,{q:x,before:rep?x:null,after:rep,fix:rep?()=>replaceAll(x,rep):null})})});
+ // repeated words (exclude "had had")
+ const repSeen=new Set(),repRx=/\b([A-Za-z]{2,})\s+\1\b/gi;
+ while((m=repRx.exec(text))){
+  if(m[1].toLowerCase()==='had'||repSeen.has(m[0].toLowerCase()))continue;
+  repSeen.add(m[0].toLowerCase());
+  add('w',`Repeated word: "${m[0]}".`,{q:m[0],before:m[0],after:m[1],fix:()=>replaceAll(m[0],m[1])});
+ }
+ // long sentences (>45 words)
+ text.split(/\n+/).forEach(line=>{
+  const s=line.trim();if(s.length<120||s===s.toUpperCase())return;
+  splitSentences(s).forEach(st=>{
+   const wc=(st.match(/\S+/g)||[]).length;
+   if(wc>45)add('i',`Long sentence (${wc} words): consider splitting for clearer High Court reading.`,{q:st.slice(0,120)});
+  });
+ });
  render()}
 $('#scan').onclick=()=>scan().catch(e=>toast(e.message));
 
 $('#gram').onclick=async()=>{try{
  let sel=await selText(),src=sel.trim()?sel:await docText();if(src.length>18000){src=src.slice(0,18000);toast('Only the first 18,000 characters were checked.')}
- const {t}=mask(src);toast('Checking grammar...');const ms=await langtool(t);let n=0;
- ms.forEach(x=>{const bad=t.substr(x.offset,x.length);if(/[\[\]]/.test(bad)||/[\r\n]/.test(x.context.text)||x.context.text.length>240)return;
-  const r=x.replacements[0]?.value,cx=x.context.text,fixed=r!=null?cx.slice(0,x.context.offset)+r+cx.slice(x.context.offset+x.context.length):null;
-  ISSUES.push({s:'w',m:`Grammar: ${x.message}${r!=null?` Suggested: "${r}".`:''}`,q:cx,fix:fixed?()=>replaceAll(cx,fixed):null});n++});
- render();toast(n?`${n} grammar points found.`:'No grammar issues found.')}catch(e){toast(e.message)}};
+ const {t,map}=mask(src);toast('Checking grammar & spelling...');const ms=await langtool(t);let n=0;
+ ms.forEach(x=>{
+  const bad=t.substr(x.offset,x.length);
+  if(/\[(?:NAME|ID|PHONE|EMAIL)\d+\]/.test(bad)||/[\r\n]/.test(x.context.text)||x.context.text.length>240)return;
+  const r=x.replacements[0]?.value,cx=x.context.text;
+  const fixedMasked=r!=null?cx.slice(0,x.context.offset)+r+cx.slice(x.context.offset+x.context.length):null;
+  const origUnmasked=unmask(cx,map),fixedUnmasked=fixedMasked!=null?unmask(fixedMasked,map):null;
+  const badUnmasked=unmask(bad,map);
+  ISSUES.push({
+   s:'w',
+   m:`${x.rule?.issueType==='misspelling'?'Spelling':'Grammar'}: ${x.message}${r!=null?` Suggested: "${r}".`:''}`,
+   q:origUnmasked,
+   before:fixedUnmasked?badUnmasked:null,
+   after:fixedUnmasked&&r!=null?r:null,
+   fix:fixedUnmasked?()=>replaceAll(origUnmasked,fixedUnmasked):null
+  });n++});
+ render();toast(n?`${n} grammar/spelling points found.`:'No grammar issues found.')}catch(e){toast(e.message)}};
 
 $('#fmt').onclick=()=>Word.run(async c=>{const sz=+store.get('size','13'),ps=c.document.body.paragraphs;ps.load('items');await c.sync();
  ps.items.forEach(p=>{p.font.name='Times New Roman';p.font.size=sz;p.lineSpacing=Math.round(sz*1.15*1.5*2)/2});await c.sync();toast(`Set Times New Roman ${sz}, 1.5 line spacing. Set margins in Layout (1.5 inch left).`)}).catch(e=>toast(e.message));
 
-/* ---------- Draft: clauses ---------- */
+/* ---------- Draft: clauses & quick phrases ---------- */
 const CL={
  cause:()=>'IN THE HIGH COURT OF JUDICATURE AT BOMBAY\nBENCH AT AURANGABAD\n\n[WRIT PETITION / CRIMINAL APPLICATION / APPEAL] NO. ____ OF 20__\n\n[Name of Petitioner], age [__], occupation [__], R/o [address]\t...PETITIONER\n\nVERSUS\n\n[Name of Respondent(s)], age/description [__], R/o [address]\t...RESPONDENT(S)',
  title:()=>TITLES(store.get('law','bnss'))[$('#type').value],
@@ -276,6 +565,17 @@ const CL={
 const LABELS={cause:'Cause title',title:'Document title',facts:'Facts',grounds:'Grounds',other:'No other matter para',caveat:'Caveat status para',transl:'Marathi translation para',prayer:'Prayer',verif:'Verification',adv:'Advocate block',index:'Index',syn:'Synopsis of dates'};
 $('#clauses').innerHTML=Object.keys(LABELS).map(k=>`<button data-c="${k}">${LABELS[k]}</button>`).join('');
 $('#clauses').onclick=e=>{const b=e.target.closest('button');if(b)put(CL[b.dataset.c]()).then(()=>toast(`${LABELS[b.dataset.c]} inserted.`)).catch(x=>toast(x.message))};
+const QUICK_PHRASES=[
+ ['Craves leave','The Petitioner craves leave to refer to and rely upon the documents as and when produced.'],
+ ['Without prejudice','Without prejudice to the foregoing submissions, it is respectfully submitted that '],
+ ['Interest of justice','In the facts and circumstances of the case, interference of this Hon\'ble Court is warranted in the interest of justice.'],
+ ['No coercive steps','Pending hearing and final disposal, no coercive steps be taken against the Petitioner.'],
+ ['Prima facie case','The Petitioner has made out a strong prima facie case, and the balance of convenience lies in favour of the Petitioner.'],
+ ['Impugned order bad','The impugned order dated [date] is arbitrary, unsustainable in law, and liable to be quashed and set aside.']
+];
+$('#phrasesGrid').innerHTML=QUICK_PHRASES.map(([lbl],i)=>`<button data-p="${i}">${esc(lbl)}</button>`).join('');
+$('#phrasesGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const txt=QUICK_PHRASES[+b.dataset.p][1];
+ Word.run(async c=>{c.document.getSelection().insertText(txt,'End');await c.sync()}).then(()=>toast('Phrase inserted.')).catch(x=>toast(x.message))};
 $('#skel').onclick=()=>{const T=TYPES[$('#type').value],k=$('#type').value;
  const parts=[CL.cause(),CL.title()];
  if(!T.noGrounds)parts.push(CL.facts(),CL.grounds());
@@ -283,56 +583,681 @@ $('#skel').onclick=()=>{const T=TYPES[$('#type').value],k=$('#type').value;
  parts.push(CL.prayer());if(T.ver)parts.push(CL.verif());parts.push(CL.adv());
  put(parts.join('\n\n')).then(()=>toast('Skeleton inserted. Delete any para that does not apply.')).catch(e=>toast(e.message))};
 
-/* ---------- AI ---------- */
+/* ---------- AI: Selection rewrite with Diff Preview ---------- */
+let SEL_ORIG='';
+$('#mode').onchange=()=>{$('#customWrap').style.display=$('#mode').value==='custom'?'block':'none'};
+$('#selViewTabs').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ $$('#selViewTabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ const v=b.dataset.v;
+ $('#selDiff').style.display=v==='diff'?'block':'none';
+ $('#out').style.display=v==='edit'?'block':'none';
+};
+function refreshSelDiff(){
+ $('#selDiff').innerHTML=diffHtml(SEL_ORIG,$('#out').value);
+}
+$('#out').addEventListener('input',refreshSelDiff);
 $('#run').onclick=async()=>{try{
  const sel=await selText();if(!sel.trim())throw new Error('Select the text in the document first.');
- const {t,map}=mask(sel);toast('Working...');const out=await gemini(t,SYS+' '+MODES[$('#mode').value]);
- $('#out').value=unmask(out.trim(),map);toast('Done. Read it before using it.')}catch(e){toast(e.message)}};
-$('#repl').onclick=()=>Word.run(async c=>{if(!$('#out').value.trim())return;c.document.getSelection().insertText($('#out').value,'Replace');await c.sync()}).catch(e=>toast(e.message));
-$('#below').onclick=()=>Word.run(async c=>{if(!$('#out').value.trim())return;c.document.getSelection().insertParagraph($('#out').value,'After');await c.sync()}).catch(e=>toast(e.message));
+ const mode=$('#mode').value;
+ let instr=MODES[mode];
+ if(mode==='custom'){instr=$('#customPrompt').value.trim();if(!instr)throw new Error('Type your custom instruction first.');instr='Follow this instruction strictly without inventing facts or citations: '+instr}
+ const {t,map}=mask(sel);toast('Working...');
+ const out=await gemini(t,SYS+' '+instr);
+ SEL_ORIG=sel.trim();$('#out').value=unmask(out.trim(),map);
+ refreshSelDiff();$('#selResultWrap').style.display='block';
+ toast('Done. Inspect the diff before applying.')}catch(e){toast(e.message)}};
+$('#repl').onclick=()=>Word.run(async c=>{
+ const val=$('#out').value.trim();if(!val)return;
+ const track=$('#trackMode').checked;c.document.load('changeTrackingMode');await c.sync();
+ const prev=c.document.changeTrackingMode;
+ if(track){try{c.document.changeTrackingMode='TrackAll'}catch{}}
+ try{c.document.getSelection().insertText(val,'Replace');await c.sync();toast('Applied to selection.')}
+ finally{if(track){try{c.document.changeTrackingMode=prev}catch{}}await c.sync()}
+}).catch(e=>toast(e.message));
+$('#below').onclick=()=>Word.run(async c=>{if(!$('#out').value.trim())return;c.document.getSelection().insertParagraph($('#out').value,'After');await c.sync();toast('Inserted below selection.')}).catch(e=>toast(e.message));
+$('#discardSel').onclick=()=>{$('#selResultWrap').style.display='none';$('#out').value='';SEL_ORIG=''};
 
-/* ---------- Refine whole draft ---------- */
+/* ---------- AI: Refine whole draft + Side-Window Verification Queue ---------- */
 const RL={
  light:'Polish: fix grammar, punctuation, flow and word choice. Keep the sentence structure and legal phrasing as far as possible.',
  simple:'Polish and simplify: make the language clear, correct and easy to read. Use short sentences and everyday words wherever the legal meaning stays exact. Keep necessary legal terms and Latin maxims. Replace archaic or wordy phrases (aforesaid, hereinafter, in order to) with plain words where safe. Keep a formal, respectful court tone.',
  short:'Make this shorter and plainer: cut repetition and padding, use short sentences, and keep every fact and every legal point.'};
 const RSYS=SYS+' Do not change any fact, name, date, number, amount, section or article number, citation, party reference or [BRACKET]. Do not add or remove any submission. Keep each paragraph\'s leading number. Keep the language of each paragraph (English stays English, Marathi stays Marathi). Return every paragraph with its <<n>> tag, one per paragraph, and nothing else.';
-let STOP=false;
+let STOP=false,QUEUE=[],Q_UNCHANGED=0,Q_FILTER='all',Q_SEQ=0;
 const nums=s=>(s.match(/\d+/g)||[]).sort().join(','),brk=s=>(s.match(/\[[^\]]*\]/g)||[]).join();
 const skipP=t=>{const s=t.trim();return s.length<35||s===s.toUpperCase()||s.includes('\t')||/^(HENCE IT IS PRAYED|Place|Date|Through|Enrolment|Mobile|Email|Office|Verified at|Deponent)\b/i.test(s)};
+
+function updateVerifyBadge(){
+ const pending=QUEUE.filter(q=>q.status==='pending'||q.status==='held').length;
+ const b=$('#bVerify');b.textContent=pending;b.classList.toggle('show',pending>0);
+}
+function renderQueue(){
+ updateVerifyBadge();
+ const area=$('#verifyArea');
+ if(!QUEUE.length&&!Q_UNCHANGED){area.innerHTML='';return}
+ const pend=QUEUE.filter(x=>x.status==='pending').length;
+ const held=QUEUE.filter(x=>x.status==='held').length;
+ const acc=QUEUE.filter(x=>x.status==='accepted').length;
+ const rej=QUEUE.filter(x=>x.status==='rejected').length;
+ const items=QUEUE.filter(x=>Q_FILTER==='pending'?(x.status==='pending'||x.status==='held'):true);
+
+ let html=`<div class="qbar">
+  <div class="qbar-top">
+   <span>Verify changes in side window</span>
+   <div class="seg-tabs" id="qFilterTabs">
+    <button type="button" class="${Q_FILTER==='all'?'on':''}" data-f="all">All (${QUEUE.length})</button>
+    <button type="button" class="${Q_FILTER==='pending'?'on':''}" data-f="pending">Pending (${pend+held})</button>
+   </div>
+  </div>
+  <div class="qstats">${pend} pending${held?` • ${held} held for check`:''} • ${acc} accepted • ${rej} rejected • ${Q_UNCHANGED} unchanged</div>
+  ${pend?`<div class="act-row"><button class="btn-xs ok" data-qa="acceptAll">Accept all pending (${pend})</button><button class="btn-xs" data-qa="rejectAll">Reject all pending</button></div>`:''}
+ </div>`;
+
+ html+=items.map(it=>{
+  const curText=it.edited!==null?it.edited:it.proposed;
+  const tagCls=it.status;
+  const tagLabel=it.status==='held'?'Verify numbers/brackets':it.status;
+  return`<div class="card ${it.status}" data-id="${it.id}">
+   <div class="card-head">
+    <span><strong>Para #${it.idx+1}</strong> <span class="tag ${tagCls}">${tagLabel}</span></span>
+    <button class="btn-xs" data-qa="locate" data-id="${it.id}">Locate</button>
+   </div>
+   ${it.editing?`<textarea class="q-edit" data-id="${it.id}">${esc(curText)}</textarea>
+    <div class="act-row">
+     <button class="btn-xs pri" data-qa="saveEdit" data-id="${it.id}">Save edit</button>
+     <button class="btn-xs" data-qa="cancelEdit" data-id="${it.id}">Cancel</button>
+    </div>`:`<div class="diff-box">${diffHtml(it.orig,curText)}</div>`}
+   <div class="act-row">
+    ${it.status==='pending'||it.status==='held'?`
+     <button class="btn-xs ok" data-qa="accept" data-id="${it.id}">${it.status==='held'?'Accept anyway':'Accept'}</button>
+     ${!it.editing?`<button class="btn-xs" data-qa="edit" data-id="${it.id}">Edit</button>`:''}
+     <button class="btn-xs" data-qa="reject" data-id="${it.id}">Reject</button>
+    `:it.status==='accepted'?`
+     <button class="btn-xs warn" data-qa="undo" data-id="${it.id}">Undo</button>
+    `:`<button class="btn-xs" data-qa="requeue" data-id="${it.id}">Review again</button>`}
+   </div>
+  </div>`;
+ }).join('');
+ area.innerHTML=html;
+}
+
+$('#verifyArea').addEventListener('click',async e=>{
+ const fb=e.target.closest('#qFilterTabs button');
+ if(fb){Q_FILTER=fb.dataset.f;renderQueue();return}
+ const b=e.target.closest('button[data-qa]');if(!b)return;
+ const qa=b.dataset.qa,id=+b.dataset.id,it=QUEUE.find(x=>x.id===id);
+ const track=$('#trackMode').checked;
+ try{
+  if(qa==='locate'&&it){
+   const ok=await locateParagraph(it.idx,it.status==='accepted'?it.appliedText:it.orig);
+   if(!ok)toast('Paragraph not found (it may have been edited in Word).');
+  }else if(qa==='edit'&&it){it.editing=true;renderQueue()}
+  else if(qa==='cancelEdit'&&it){it.editing=false;renderQueue()}
+  else if(qa==='saveEdit'&&it){
+   const ta=$('#verifyArea').querySelector(`textarea.q-edit[data-id="${id}"]`);
+   if(ta){it.edited=ta.value.trim();it.editing=false;if(it.status==='held'&&nums(it.edited)===nums(it.orig)&&brk(it.edited)===brk(it.orig))it.status='pending';renderQueue()}
+  }else if(qa==='accept'&&it){
+   const nextText=(it.edited!==null?it.edited:it.proposed).trim();
+   const res=await replaceParagraphSafe(it.idx,it.orig,nextText,track);
+   if(!res.ok){toast('Paragraph changed in Word since scan; could not apply safely.');return}
+   it.idx=res.idx;it.appliedText=nextText;it.status='accepted';it.editing=false;renderQueue();toast(`Applied change to Para #${it.idx+1}.`);
+  }else if(qa==='reject'&&it){it.status='rejected';it.editing=false;renderQueue()}
+  else if(qa==='requeue'&&it){it.status=nums(it.edited??it.proposed)===nums(it.orig)&&brk(it.edited??it.proposed)===brk(it.orig)?'pending':'held';renderQueue()}
+  else if(qa==='undo'&&it){
+   const res=await replaceParagraphSafe(it.idx,it.appliedText,it.orig,false);
+   if(!res.ok){toast('Paragraph was modified after applying; undo in Word (Ctrl+Z) instead.');return}
+   it.idx=res.idx;it.status='pending';renderQueue();toast(`Restored Para #${it.idx+1}.`);
+  }else if(qa==='acceptAll'){
+   const pendItems=QUEUE.filter(x=>x.status==='pending');if(!pendItems.length)return;
+   let applied=0,missed=0;
+   await Word.run(async c=>{
+    const ps=c.document.body.paragraphs;ps.load('items/text');c.document.load('changeTrackingMode');await c.sync();
+    const prev=c.document.changeTrackingMode;
+    if(track){try{c.document.changeTrackingMode='TrackAll'}catch{}}
+    try{
+     for(const pItem of pendItems){
+      let fi=-1;
+      if(pItem.idx>=0&&pItem.idx<ps.items.length&&ps.items[pItem.idx].text.trim()===pItem.orig)fi=pItem.idx;
+      else fi=ps.items.findIndex(p=>p.text.trim()===pItem.orig);
+      if(fi>=0){
+       const nextText=(pItem.edited!==null?pItem.edited:pItem.proposed).trim();
+       ps.items[fi].insertText(nextText,'Replace');
+       pItem.idx=fi;pItem.appliedText=nextText;pItem.status='accepted';applied++;
+      }else missed++;
+     }
+     await c.sync();
+    }finally{if(track){try{c.document.changeTrackingMode=prev}catch{}}await c.sync()}
+   });
+   renderQueue();toast(`Applied ${applied} change(s).${missed?` ${missed} skipped (changed in Word).`:''}`);
+  }else if(qa==='rejectAll'){
+   QUEUE.forEach(x=>{if(x.status==='pending')x.status='rejected'});renderQueue();toast('Rejected all pending changes.');
+  }
+ }catch(err){toast(err.message)}
+});
+
 async function refineDoc(){
- STOP=false;const lvl=$('#lvl').value,P=$('#rprog');let done=0,total=0;const bad=[];
+ STOP=false;const lvl=$('#lvl').value,P=$('#rprog'),verify=$('#verifyMode').checked,track=$('#trackMode').checked;
+ let done=0,total=0;const bad=[];
+ if(verify){QUEUE=[];Q_UNCHANGED=0;renderQueue()}
  P.textContent='Starting...';
- await Word.run(async c=>{
-  const ps=c.document.body.paragraphs;ps.load('items/text');c.document.load('changeTrackingMode');await c.sync();
-  const prev=c.document.changeTrackingMode;try{c.document.changeTrackingMode='TrackAll'}catch(e){}
-  try{
-   const el=[];ps.items.forEach((p,i)=>{if(!skipP(p.text))el.push(i)});total=el.length;
-   if(!total){P.textContent='Nothing to refine: no body paragraphs found.';return}
-   let k=0;
-   while(k<el.length&&!STOP){
-    const grp=[];let len=0;
-    while(k<el.length&&grp.length<8&&len<2500){grp.push(el[k]);len+=ps.items[el[k]].text.length;k++}
-    const {t,map}=mask(grp.map((ix,j)=>`<<${j+1}>> ${ps.items[ix].text.trim()}`).join('\n'));
-    P.textContent=`Refining paragraphs ${done+bad.length+1} to ${done+bad.length+grp.length} of ${total}...`;
-    const out=unmask(await gemini(t,RSYS+' '+RL[lvl]),map),got={};
-    for(const m of out.matchAll(/<<(\d+)>>\s*([\s\S]*?)(?=<<\d+>>|$)/g))got[+m[1]]=m[2].trim();
-    grp.forEach((ix,j)=>{const o=ps.items[ix].text.trim(),n=got[j+1];
-     if(n&&nums(n)==nums(o)&&brk(n)==brk(o)){ps.items[ix].insertText(n,'Replace');done++}else bad.push(o.slice(0,40)+'...')});
-    await c.sync()}
-  }finally{try{c.document.changeTrackingMode=prev}catch(e){}await c.sync()}});
- P.innerHTML=`${STOP?'Stopped. ':''}Refined ${done} of ${total} paragraphs. Open the Review tab in Word to accept or reject each change.`+(bad.length?`<br>Left unchanged for safety because numbers or [brackets] did not match: ${bad.map(esc).join('; ')}`:'')}
+
+ const snap=await Word.run(async c=>{
+  const ps=c.document.body.paragraphs;ps.load('items/text');await c.sync();
+  const el=[];ps.items.forEach((p,i)=>{if(!skipP(p.text))el.push({idx:i,text:p.text.trim()})});
+  return el;
+ });
+ total=snap.length;
+ if(!total){P.textContent='Nothing to refine: no body paragraphs found.';return}
+
+ let k=0;
+ while(k<snap.length&&!STOP){
+  const grp=[];let len=0;
+  while(k<snap.length&&grp.length<8&&len<2500){grp.push(snap[k]);len+=snap[k].text.length;k++}
+  const {t,map}=mask(grp.map((item,j)=>`<<${j+1}>> ${item.text}`).join('\n'));
+  P.textContent=`Analyzing paragraphs ${k-grp.length+1} to ${k} of ${total}...`;
+  const out=unmask(await gemini(t,RSYS+' '+RL[lvl]),map),got={};
+  for(const m of out.matchAll(/<<(\d+)>>\s*([\s\S]*?)(?=<<\d+>>|$)/g))got[+m[1]]=m[2].trim();
+
+  if(verify){
+   grp.forEach((item,j)=>{
+    const o=item.text,n=got[j+1];if(!n)return;
+    if(n===o){Q_UNCHANGED++;return}
+    const safe=nums(n)===nums(o)&&brk(n)===brk(o);
+    QUEUE.push({id:++Q_SEQ,idx:item.idx,orig:o,proposed:n,edited:null,editing:false,status:safe?'pending':'held'});
+    done++;
+   });
+   renderQueue();
+  }else{
+   await Word.run(async c=>{
+    const ps=c.document.body.paragraphs;ps.load('items/text');c.document.load('changeTrackingMode');await c.sync();
+    const prev=c.document.changeTrackingMode;try{c.document.changeTrackingMode='TrackAll'}catch{}
+    try{
+     grp.forEach((item,j)=>{
+      const o=item.text,n=got[j+1];
+      if(n&&nums(n)===nums(o)&&brk(n)===brk(o)){
+       let fi=item.idx<ps.items.length&&ps.items[item.idx].text.trim()===o?item.idx:ps.items.findIndex(p=>p.text.trim()===o);
+       if(fi>=0){ps.items[fi].insertText(n,'Replace');done++}
+      }else bad.push(o.slice(0,40)+'...');
+     });
+     await c.sync();
+    }finally{try{c.document.changeTrackingMode=prev}catch{}await c.sync()}
+   });
+  }
+ }
+ if(verify){
+  P.textContent=`${STOP?'Stopped. ':''}Prepared ${QUEUE.length} proposed change(s) across ${total} paragraphs (${Q_UNCHANGED} unchanged). Verify each below before applying.`;
+ }else{
+  P.innerHTML=`${STOP?'Stopped. ':''}Refined ${done} of ${total} paragraphs. Open the Review tab in Word to accept or reject each change.`+(bad.length?`<br>Left unchanged for safety because numbers or [brackets] did not match: ${bad.map(esc).join('; ')}`:'');
+ }
+}
 $('#refine').onclick=()=>refineDoc().catch(e=>{$('#rprog').textContent=e.message});
 $('#stop').onclick=()=>{STOP=true;$('#rprog').textContent='Stopping after the current step...'};
+
+/* ---------- LIVE DRAFTING ASSISTANT ---------- */
+let LIVE={
+ lastText:'',lastCtx:null,timer:null,aiTimer:null,pollId:null,
+ ltAbort:null,aiAbort:null,aiCooldownUntil:0,
+ cacheLt:new Map(),cacheAi:new Map(),
+ suggestions:[],aiResult:null,nextLines:[],dismissed:new Set(),
+ undoStack:[]
+};
+
+function updateLiveIndicators(busyTxt){
+ const on=$('#liveOn').checked;
+ const pill=$('#livePill'),ptxt=$('#livePillTxt');
+ pill.classList.toggle('live',on);
+ ptxt.textContent=on?(busyTxt||'Live: Watching'):'Live: Off';
+ const activeCount=LIVE.suggestions.filter(s=>!LIVE.dismissed.has(s.key)).length+(LIVE.aiResult?.enhanced&&LIVE.aiResult.enhanced!==LIVE.lastText?1:0);
+ const b=$('#bLive');b.textContent=activeCount;b.classList.toggle('show',activeCount>0);
+}
+
+async function getActiveContext(){
+ return Word.run(async c=>{
+  const sel=c.document.getSelection();sel.load('text');
+  const ps=sel.paragraphs;ps.load('items/text');
+  const allPs=c.document.body.paragraphs;allPs.load('items/text');
+  await c.sync();
+  const p=ps.items[0];if(!p)return null;
+  const paraText=p.text.trim();
+  const texts=allPs.items.map(x=>x.text.trim());
+  const idx=paraText?texts.indexOf(paraText):-1;
+  const groundsIdx=texts.findIndex(t=>/^\s*GROUNDS\b/i.test(t));
+  const prayerIdx=texts.findIndex(t=>/HENCE IT IS PRAYED|most respectfully prayed/i.test(t));
+  const inGrounds=groundsIdx>=0&&idx>groundsIdx&&(prayerIdx<0||idx<prayerIdx);
+  return{
+   paraText,
+   selText:sel.text.trim(),
+   idx,
+   inGrounds,
+   prevText:idx>0?texts[idx-1]:'',
+   docSample:texts.join('\n')
+  };
+ });
+}
+
+function analyzeLocalLive(text,docSample,inGrounds){
+ const out=[];const law=store.get('law','bnss');
+ const add=(cat,title,reason,find,rep,key,fullPara)=>out.push({cat,title,reason,find,rep,fullPara,key:key||cat+':'+(find||title)});
+ // Phrases & spelling
+ PHRASES.forEach(([re,rp,why])=>{
+  const matches=[...new Set(text.match(re)||[])];
+  matches.forEach(x=>{
+   const rep=rp?x.replace(new RegExp(re.source,re.flags.replace('g','')),rp):null;
+   const cat=why==='Spelling'?'spelling':'construction';
+   add(cat,why,rep?`Replace "${x}" with "${rep}".`:why,x,rep,`ph:${x}`);
+  });
+ });
+ // Repeated words
+ let m;const repRx=/\b([A-Za-z]{2,})\s+\1\b/gi;
+ while((m=repRx.exec(text))){
+  if(m[1].toLowerCase()==='had')continue;
+  add('spelling','Repeated word',`Duplicate "${m[0]}" found.`,m[0],m[1],`dup:${m.index}:${m[0]}`);
+ }
+ // Missing space after comma
+ const commaRx=/,([A-Za-z]{2,})/g;
+ while((m=commaRx.exec(text))){
+  add('grammar','Spacing after comma',`Add a space after comma in "${m[0]}".`,m[0],`, ${m[1]}`,`cm:${m[0]}`);
+ }
+ // Double spaces
+ if(/[^\t] {2,}/.test(text)){
+  add('grammar','Extra spaces','Multiple consecutive spaces detected.','  ',' ','dblsp',text.replace(/([^\t]) {2,}/g,'$1 '));
+ }
+ // Unclosed brackets
+ const openP=(text.match(/\(/g)||[]).length,closeP=(text.match(/\)/g)||[]).length;
+ if(openP!==closeP)add('grammar','Unmatched parentheses',`Found ${openP} "(" and ${closeP} ")".`,null,null,'paren');
+ const openB=(text.match(/\[/g)||[]).length,closeB=(text.match(/\]/g)||[]).length;
+ if(openB!==closeB)add('grammar','Unmatched brackets',`Found ${openB} "[" and ${closeB} "]".`,null,null,'brack');
+ // Missing ending period on substantial para
+ if(text.length>=45&&text!==text.toUpperCase()&&!/[.:;\-)\]?]$/.test(text)){
+  add('grammar','Missing end punctuation','Paragraph does not end with a full stop or punctuation mark.',text,text+'.','enddot');
+ }
+ // Long sentence (>40 words)
+ splitSentences(text).forEach((st,i)=>{
+  const wc=(st.match(/\S+/g)||[]).length;
+  if(wc>40)add('construction',`Long sentence (${wc} words)`,'Split into 2 shorter sentences for clearer High Court reading.',null,null,`long:${i}:${wc}`);
+ });
+ // Grounds "That ..." starter
+ if(inGrounds&&/^\d+[\.\)]\s+(?!That\b)/i.test(text)){
+  const fixed=text.replace(/^(\d+[\.\)]\s+)/,'$1That ');
+  add('construction','Grounds format','Grounds usually begin with "That ...".',text,fixed,'thatstart');
+ }
+ // CrPC/IPC -> BNSS/BNS
+ const lawRx=/(?:Sections?|Sec\.?|S\.)\s*(\d+[A-Z]?(?:\(\d+\))?)[^.\n]{0,50}?\b(Cr\.?\s?P\.?\s?C\.?|Code of Criminal Procedure|I\.?P\.?C\.?|Indian Penal Code)/gi;
+ while((m=lawRx.exec(text))){
+  const num=m[1].toUpperCase(),crpc=/^c/i.test(m[2]),map=crpc?CRPC:IPC;
+  if(law==='bnss'&&map[num])add('enhancement','Act reference (BNSS/BNS)',`Section ${num} ${crpc?'CrPC':'IPC'} corresponds to Section ${map[num]} ${crpc?'BNSS':'BNS'} for matters after 1 July 2024.`,null,null,`law:${m[0]}`);
+ }
+ // Party consistency
+ [['Petitioner','Appellant','Applicant'],['Respondent','Opponent','Non-applicant']].forEach(g=>{
+  const inPara=g.filter(w=>new RegExp('\\b'+w+'s?\\b').test(text));
+  const inDoc=g.filter(w=>new RegExp('\\b'+w+'s?\\b').test(docSample));
+  if(inPara.length&&inDoc.length>1)add('consistency','Party term consistency',`Draft mixes ${inDoc.join(' & ')}. Keep one party term consistently.`,null,null,`party:${g[0]}`);
+ });
+ return out;
+}
+
+async function fetchLiveLangTool(text){
+ if(text.length<12)return[];
+ if(LIVE.cacheLt.has(text))return LIVE.cacheLt.get(text);
+ if(LIVE.ltAbort)LIVE.ltAbort.abort();
+ LIVE.ltAbort=new AbortController();
+ const {t,map}=mask(text);
+ const ms=await langtool(t,LIVE.ltAbort.signal);
+ const items=[];
+ ms.forEach((x,i)=>{
+  const bad=t.slice(x.offset,x.offset+x.length);
+  if(/\[(?:NAME|ID|PHONE|EMAIL)\d+\]/.test(bad))return;
+  const r=x.replacements[0]?.value;
+  const badUn=unmask(bad,map);
+  const fullNew=r!=null?unmask(t.slice(0,x.offset)+r+t.slice(x.offset+x.length),map):null;
+  const cat=x.rule?.issueType==='misspelling'?'spelling':'grammar';
+  items.push({
+   cat,title:cat==='spelling'?'Spelling':'Grammar',
+   reason:x.message+(r!=null?` Suggested: "${r}".`:''),
+   find:badUn,rep:r!=null?r:null,
+   fullPara:fullNew,
+   offset:x.offset,length:x.length,ltRep:r,
+   key:`lt:${x.offset}:${x.length}:${x.rule?.id||i}`
+  });
+ });
+ if(LIVE.cacheLt.size>40)LIVE.cacheLt.delete(LIVE.cacheLt.keys().next().value);
+ LIVE.cacheLt.set(text,items);
+ return items;
+}
+
+const LIVE_AI_SYS=`You are a live Indian High Court legal drafting coach (Bombay High Court, Aurangabad Bench).
+Analyze the active paragraph for:
+1. spelling & grammar fixes,
+2. sentence construction improvements (clarity, breaking run-on sentences, direct formal High Court syntax),
+3. legal drafting enhancements (precision, stronger respectful court phrasing, or marking missing essentials like dates/annexures as [REQUIRED: ...]).
+Never invent facts, case names, citations, or statute numbers. Preserve all numbers, dates, [BRACKETS], and section numbers.
+Return ONLY valid JSON with this exact shape:
+{"issues":[{"type":"grammar|spelling|construction|enhancement","title":"short label","reason":"1 crisp sentence","find":"exact substring from paragraph or empty","replace":"replacement substring or empty"}],"enhanced":"complete improved paragraph"}`;
+
+async function fetchLiveAi(text,prevText){
+ const cacheKey=store.get('law','bnss')+'|'+store.get('type','writ')+'|'+text;
+ if(LIVE.cacheAi.has(cacheKey))return LIVE.cacheAi.get(cacheKey);
+ if(LIVE.aiAbort)LIVE.aiAbort.abort();
+ LIVE.aiAbort=new AbortController();
+ const {t,map}=mask(text);
+ const prevMasked=prevText?mask(prevText).t:'';
+ const prompt=`Document type: ${TYPES[$('#type').value].n}\nCriminal law mode: ${store.get('law','bnss').toUpperCase()}\n${prevMasked?`Previous paragraph (context only): ${prevMasked}\n`:''}Active paragraph to analyze:\n${t}`;
+ const raw=await gemini(prompt,LIVE_AI_SYS,{json:true,signal:LIVE.aiAbort.signal});
+ const parsed=parseJsonLoose(raw);
+ if(!parsed)throw new Error('Could not parse AI suggestions.');
+ const issues=(Array.isArray(parsed.issues)?parsed.issues:[]).map((it,idx)=>({
+  cat:['grammar','spelling','construction','enhancement'].includes(it.type)?it.type:'enhancement',
+  title:it.title||'Suggestion',
+  reason:it.reason||'',
+  find:it.find?unmask(String(it.find),map):'',
+  rep:it.replace?unmask(String(it.replace),map):'',
+  ai:true,
+  key:`ai:${idx}:${it.title||''}`
+ }));
+ const enhanced=parsed.enhanced?unmask(String(parsed.enhanced).trim(),map):'';
+ const res={issues,enhanced,orig:text};
+ if(LIVE.cacheAi.size>25)LIVE.cacheAi.delete(LIVE.cacheAi.keys().next().value);
+ LIVE.cacheAi.set(cacheKey,res);
+ return res;
+}
+
+function renderLive(){
+ updateLiveIndicators();
+ const box=$('#liveParaBox'),resEl=$('#liveResults');
+ if(!LIVE.lastCtx){box.style.display='none';resEl.innerHTML='';return}
+ const txt=LIVE.lastCtx.paraText;
+ const wc=(txt.match(/\S+/g)||[]).length,sc=splitSentences(txt).length;
+ box.style.display='block';
+ $('#liveParaMeta').textContent=`${LIVE.lastCtx.idx>=0?`Para #${LIVE.lastCtx.idx+1}`:'Selection'} • ${wc} words • ${sc} sentence${sc===1?'':'s'}`;
+ $('#livePreview').textContent=txt||'(Empty paragraph — start typing in Word)';
+ $('#liveUndo').style.display=LIVE.undoStack.length?'inline-block':'none';
+
+ if(!txt){resEl.innerHTML='<p class="note">Place your cursor inside a drafted paragraph or start typing in Word.</p>';return}
+
+ const activeSug=LIVE.suggestions.filter(s=>!LIVE.dismissed.has(s.key));
+ const ltFixable=activeSug.filter(s=>s.fullPara&&s.ltRep!=null);
+ let html='';
+
+ if(activeSug.length){
+  html+=`<div class="subhead"><span>Live corrections &amp; suggestions (${activeSug.length})</span>${ltFixable.length>1?`<button class="btn-xs ok" data-la="fixAllLt">Fix all grammar (${ltFixable.length})</button>`:''}</div>`;
+  html+=activeSug.map((s,idx)=>{
+   const hasApply=(s.fullPara)||(s.find&&s.rep!==null&&s.rep!==undefined&&txt.includes(s.find));
+   return`<div class="card ${s.cat}">
+    <div class="card-head">
+     <span><span class="tag ${s.cat}">${esc(s.cat)}</span> <strong>${esc(s.title)}</strong></span>
+    </div>
+    <p style="margin:2px 0 4px">${esc(s.reason)}</p>
+    ${hasApply&&s.find&&s.rep!==null&&s.rep!==undefined?`<div class="diff-inline">${diffHtml(s.find,s.rep)}</div>`:''}
+    <div class="act-row">
+     ${hasApply?`<button class="btn-xs ok" data-la="applySug" data-k="${esc(s.key)}">Apply</button>`:''}
+     <button class="btn-xs" data-la="dismissSug" data-k="${esc(s.key)}">Dismiss</button>
+    </div>
+   </div>`;
+  }).join('');
+ }else{
+  html+='<p class="note ok" style="margin-top:8px">No spelling, grammar or rule issues detected in this paragraph.</p>';
+ }
+
+ const ai=LIVE.aiResult;
+ if(ai&&ai.orig===txt&&ai.enhanced&&ai.enhanced!==txt){
+  const numWarn=nums(ai.enhanced)!==nums(txt)||brk(ai.enhanced)!==brk(txt);
+  const curEnh=ai.edited!==undefined?ai.edited:ai.enhanced;
+  html+=`<div class="subhead"><span>Enhanced paragraph (verify diff)</span></div>
+  <div class="card enhancement">
+   <div class="card-head">
+    <span><span class="tag enhancement">Enhancement</span> ${numWarn?'<span class="tag held">Verify numbers/brackets</span>':'<span class="tag accepted">Numbers preserved</span>'}</span>
+   </div>
+   ${ai.editing?`<textarea id="liveEnhEdit">${esc(curEnh)}</textarea>
+    <div class="act-row">
+     <button class="btn-xs pri" data-la="saveEnh">Save edit</button>
+     <button class="btn-xs" data-la="cancelEnh">Cancel</button>
+    </div>`:`<div class="diff-box">${diffHtml(txt,curEnh)}</div>`}
+   <div class="act-row">
+    <button class="btn-xs ok" data-la="applyEnh">Apply to paragraph</button>
+    ${!ai.editing?`<button class="btn-xs" data-la="editEnh">Edit</button>`:''}
+    <button class="btn-xs" data-la="insertEnhBelow">Insert below</button>
+    <button class="btn-xs" data-la="dismissEnh">Dismiss</button>
+   </div>
+  </div>`;
+ }
+ resEl.innerHTML=html;
+}
+
+async function applyTextToActivePara(origText,newText){
+ const track=$('#liveTrack').checked;
+ const idx=LIVE.lastCtx?LIVE.lastCtx.idx:-1;
+ let res=await Word.run(async c=>{
+  const sel=c.document.getSelection(),ps=sel.paragraphs;ps.load('items/text');
+  c.document.load('changeTrackingMode');await c.sync();
+  const prev=c.document.changeTrackingMode;
+  if(ps.items[0]&&ps.items[0].text.trim()===origText){
+   if(track){try{c.document.changeTrackingMode='TrackAll'}catch{}}
+   try{ps.items[0].insertText(newText,'Replace');await c.sync()}
+   finally{if(track){try{c.document.changeTrackingMode=prev}catch{}}await c.sync()}
+   return{ok:true};
+  }
+  return{ok:false};
+ });
+ if(!res.ok)res=await replaceParagraphSafe(idx,origText,newText,track);
+ if(!res.ok){toast('Paragraph changed in Word; refreshing live check...');await runLiveCheck(true);return false}
+ LIVE.undoStack.push({orig:origText,applied:newText,idx});
+ LIVE.lastText=newText;
+ if(LIVE.lastCtx)LIVE.lastCtx.paraText=newText;
+ await runLiveCheck(true);
+ return true;
+}
+
+$('#liveResults').addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-la]');if(!b)return;
+ const act=b.dataset.la,key=b.dataset.k,txt=LIVE.lastCtx?.paraText||'';
+ try{
+  if(act==='dismissSug'){LIVE.dismissed.add(key);renderLive();return}
+  if(act==='applySug'){
+   const s=LIVE.suggestions.find(x=>x.key===key);if(!s)return;
+   const next=s.fullPara?s.fullPara:txt.replace(s.find,s.rep);
+   if(await applyTextToActivePara(txt,next))toast('Correction applied.');
+  }else if(act==='fixAllLt'){
+   const {t,map}=mask(txt);
+   const fixes=LIVE.suggestions.filter(s=>!LIVE.dismissed.has(s.key)&&s.offset!==undefined&&s.ltRep!=null)
+    .sort((a,b)=>b.offset-a.offset);
+   let cur=t,lastStart=Infinity;
+   for(const f of fixes){
+    if(f.offset+f.length<=lastStart){cur=cur.slice(0,f.offset)+f.ltRep+cur.slice(f.offset+f.length);lastStart=f.offset}
+   }
+   const next=unmask(cur,map);
+   if(next!==txt&&await applyTextToActivePara(txt,next))toast('Applied grammar & spelling fixes.');
+  }else if(act==='editEnh'&&LIVE.aiResult){LIVE.aiResult.editing=true;renderLive()}
+  else if(act==='cancelEnh'&&LIVE.aiResult){LIVE.aiResult.editing=false;renderLive()}
+  else if(act==='saveEnh'&&LIVE.aiResult){
+   const ta=$('#liveEnhEdit');if(ta){LIVE.aiResult.edited=ta.value.trim();LIVE.aiResult.editing=false;renderLive()}
+  }else if(act==='applyEnh'&&LIVE.aiResult){
+   const next=(LIVE.aiResult.edited!==undefined?LIVE.aiResult.edited:LIVE.aiResult.enhanced).trim();
+   if(await applyTextToActivePara(txt,next))toast('Enhanced paragraph applied.');
+  }else if(act==='insertEnhBelow'&&LIVE.aiResult){
+   const next=(LIVE.aiResult.edited!==undefined?LIVE.aiResult.edited:LIVE.aiResult.enhanced).trim();
+   await Word.run(async c=>{const ps=c.document.getSelection().paragraphs;ps.load('items');await c.sync();if(ps.items[0])ps.items[0].insertParagraph(next,'After');await c.sync()});
+   toast('Inserted below active paragraph.');
+  }else if(act==='dismissEnh'){LIVE.aiResult=null;renderLive()}
+ }catch(err){toast(err.message)}
+});
+
+$('#liveUndo').onclick=async()=>{
+ const last=LIVE.undoStack.pop();if(!last)return;
+ try{
+  const res=await replaceParagraphSafe(last.idx,last.applied,last.orig,false);
+  if(res.ok){toast('Undid last live edit.');await runLiveCheck(true)}
+  else toast('Could not locate paragraph to undo (use Ctrl+Z in Word).');
+ }catch(err){toast(err.message)}
+};
+
+async function runLiveCheck(force,runAiManual){
+ const statusEl=$('#liveStatus');
+ try{
+  const ctx=await getActiveContext();
+  if(!ctx){statusEl.textContent='Open a Word document to inspect the active paragraph.';return}
+  const txt=ctx.paraText;
+  if(!force&&!runAiManual&&txt===LIVE.lastText){
+   if(LIVE.lastCtx&&ctx.idx===LIVE.lastCtx.idx)return;
+  }
+  const textChanged=txt!==LIVE.lastText;
+  LIVE.lastText=txt;LIVE.lastCtx=ctx;
+  if(textChanged){LIVE.dismissed.clear();LIVE.aiResult=null;$('#liveNextBox').innerHTML=''}
+
+  if(!txt){LIVE.suggestions=[];statusEl.textContent='Cursor is on an empty line.';renderLive();return}
+
+  // 1. Instant local rules
+  const local=analyzeLocalLive(txt,ctx.docSample,ctx.inGrounds);
+  LIVE.suggestions=[...local];
+  renderLive();
+
+  // 2. Free LanguageTool grammar/spelling
+  statusEl.textContent='Checking grammar & spelling...';updateLiveIndicators('Live: Grammar');
+  try{
+   const lt=await fetchLiveLangTool(txt);
+   if(LIVE.lastText!==txt)return;
+   LIVE.suggestions=[...local,...lt];
+   renderLive();
+  }catch(err){
+   if(err.name==='AbortError')return;
+   statusEl.textContent='Local rules ready (LanguageTool unreachable right now).';
+  }
+
+  // 3. AI sentence construction & enhancement
+  const wantAi=runAiManual||($('#liveAiOn').checked&&txt.length>=25&&txt!==txt.toUpperCase()&&Date.now()>LIVE.aiCooldownUntil);
+  if(wantAi&&store.get('key','').trim()){
+   const doAi=async()=>{
+    statusEl.textContent='Analyzing sentence construction & enhancements...';updateLiveIndicators('Live: AI');
+    try{
+     const ai=await fetchLiveAi(txt,ctx.prevText);
+     if(LIVE.lastText!==txt)return;
+     LIVE.aiResult=ai;
+     // merge AI issues at bottom without duplicating identical find/rep
+     const existingKeys=new Set(LIVE.suggestions.map(x=>x.find+'->'+x.rep));
+     const merged=[...LIVE.suggestions];
+     ai.issues.forEach(it=>{
+      if(!it.find||!existingKeys.has(it.find+'->'+it.rep))merged.push(it);
+     });
+     LIVE.suggestions=merged;
+     statusEl.textContent='Live check complete.';renderLive();
+    }catch(err){
+     if(err.name==='AbortError')return;
+     if(err.status===429){LIVE.aiCooldownUntil=Date.now()+30000;statusEl.textContent='AI free-tier busy; paused AI auto-suggest for 30s (grammar & rules stay active).'}
+     else statusEl.textContent=err.message;
+     updateLiveIndicators();
+    }
+   };
+   if(runAiManual)await doAi();
+   else{clearTimeout(LIVE.aiTimer);LIVE.aiTimer=setTimeout(doAi,1200)}
+  }else{
+   statusEl.textContent=store.get('key','').trim()?'Grammar & legal rules up to date.':'Grammar & legal rules up to date. Add Gemini key in Settings for AI construction tips.';
+   updateLiveIndicators();
+  }
+ }catch(err){
+  if(err.name!=='AbortError'){statusEl.textContent=err.message;updateLiveIndicators()}
+ }
+}
+
+function scheduleLiveCheck(){
+ if(!$('#liveOn').checked)return;
+ clearTimeout(LIVE.timer);
+ LIVE.timer=setTimeout(()=>runLiveCheck(false,false),900);
+}
+
+function setLiveWatching(on){
+ $('#liveOn').checked=on;store.set('liveOn',on?'1':'0');
+ clearInterval(LIVE.pollId);
+ if(on){
+  runLiveCheck(true,false);
+  LIVE.pollId=setInterval(async()=>{
+   if(!$('#liveOn').checked)return;
+   try{
+    const ctx=await getActiveContext();
+    if(ctx&&ctx.paraText!==LIVE.lastText)scheduleLiveCheck();
+   }catch{}
+  },2200);
+ }else{
+  clearTimeout(LIVE.timer);clearTimeout(LIVE.aiTimer);
+  $('#liveStatus').textContent='Live assist paused. Toggle on or click "Check active paragraph".';
+  updateLiveIndicators();
+ }
+}
+
+$('#liveOn').onchange=e=>setLiveWatching(e.target.checked);
+$('#liveAiOn').onchange=e=>{store.set('liveAiOn',e.target.checked?'1':'0');if(e.target.checked&&$('#liveOn').checked)runLiveCheck(true,true)};
+$('#liveTrack').onchange=e=>store.set('liveTrack',e.target.checked?'1':'0');
+$('#liveRefresh').onclick=()=>runLiveCheck(true,false);
+$('#liveAiNow').onclick=()=>runLiveCheck(true,true);
+$('#livePill').onclick=()=>{switchTab('live');if(!$('#liveOn').checked)setLiveWatching(true)};
+
+$('#liveNextBtn').onclick=async()=>{
+ const nb=$('#liveNextBox'),st=$('#liveStatus');
+ try{
+  const ctx=await getActiveContext();
+  if(!ctx)throw new Error('Open a Word document first.');
+  const base=ctx.paraText||ctx.prevText;
+  if(!base)throw new Error('Write at least a line or heading first so context is clear.');
+  st.textContent='Generating continuation options...';
+  const {t,map}=mask(base);
+  const prevM=ctx.prevText&&ctx.paraText?mask(ctx.prevText).t:'';
+  const prompt=`Document type: ${TYPES[$('#type').value].n}\n${prevM?`Previous para: ${prevM}\n`:''}Current text: ${t}\nSuggest 3 distinct, concise, court-ready ways to continue or conclude this paragraph. Return JSON array of 3 strings.`;
+  const raw=await gemini(prompt,SYS,{json:true});
+  const arr=parseJsonLoose(raw);
+  if(!Array.isArray(arr)||!arr.length)throw new Error('No continuation suggestions returned.');
+  LIVE.nextLines=arr.slice(0,3).map(s=>unmask(String(s).trim(),map));
+  nb.innerHTML='<div class="subhead"><span>Suggested continuations</span></div>'+
+   LIVE.nextLines.map((ln,i)=>`<div class="next-item"><p style="margin:0 0 5px">${esc(ln)}</p><button class="btn-xs ok" data-ni="${i}">Insert</button></div>`).join('');
+  st.textContent='Click Insert to add a continuation at the cursor.';
+ }catch(err){st.textContent=err.message}
+};
+$('#liveNextBox').addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-ni]');if(!b)return;
+ const txt=LIVE.nextLines[+b.dataset.ni];if(!txt)return;
+ try{
+  await Word.run(async c=>{
+   const sel=c.document.getSelection();
+   sel.insertText((LIVE.lastText&&!/\s$/.test(LIVE.lastText)?' ':'')+txt,'End');
+   await c.sync();
+  });
+  toast('Inserted continuation.');runLiveCheck(true,false);
+ }catch(err){toast(err.message)}
+});
 
 /* ---------- Settings, tabs, startup ---------- */
 $('#type').innerHTML=Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
 $('#type').value=store.get('type','writ');$('#type').onchange=e=>store.set('type',e.target.value);
-[['law','bnss'],['style','hence'],['size','13'],['key',''],['model',''],['names','']].forEach(([k,d])=>{const el=$('#'+k);el.value=store.get(k,d);el.addEventListener('change',()=>{store.set(k,el.value);toast('Saved.')})});
-$('#redact').checked=store.get('redact','1')=='1';$('#redact').onchange=e=>store.set('redact',e.target.checked?'1':'0');
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
- document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.tab).classList.add('on')};
-Office.onReady(i=>{if(i.host!==Office.HostType.Word)toast('Open this add-in inside Word.')});
+[['law','bnss'],['style','hence'],['size','13'],['key',''],['model',''],['names','']].forEach(([k,d])=>{
+ const el=$('#'+k);el.value=store.get(k,d);el.addEventListener('change',()=>{store.set(k,el.value);toast('Saved.')});
+});
+$('#redact').checked=store.get('redact','1')==='1';$('#redact').onchange=e=>store.set('redact',e.target.checked?'1':'0');
+$('#verifyMode').checked=store.get('verifyMode','1')==='1';$('#verifyMode').onchange=e=>store.set('verifyMode',e.target.checked?'1':'0');
+$('#trackMode').checked=store.get('trackMode','0')==='1';$('#trackMode').onchange=e=>store.set('trackMode',e.target.checked?'1':'0');
+$('#liveAiOn').checked=store.get('liveAiOn','1')==='1';
+$('#liveTrack').checked=store.get('liveTrack','0')==='1';
+
+$('#testKey').onclick=async()=>{
+ const out=$('#testKeyRes');out.textContent='Testing...';
+ try{const r=await gemini('Reply with only the word OK.','You are a connectivity test.');out.textContent='Connected ('+r.trim().slice(0,20)+')';out.style.color='var(--ok)'}
+ catch(e){out.textContent=e.message;out.style.color='var(--e)'}
+};
+
+document.querySelector('nav').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ switchTab(b.dataset.tab);
+ if(b.dataset.tab==='live'&&store.get('liveOn','')===''){setLiveWatching(true)}
+};
+
+if(typeof Office!=='undefined'&&Office.onReady){
+ Office.onReady(i=>{
+  if(i.host!==Office.HostType.Word){toast('Open this add-in inside Word.');return}
+  try{
+   Office.context.document.addHandlerAsync(Office.EventType.DocumentSelectionChanged,()=>{
+    if($('#liveOn').checked)scheduleLiveCheck();
+   });
+  }catch{}
+  if(store.get('liveOn','0')==='1')setLiveWatching(true);
+ });
+}
 </script>
 </body>
 </html>
