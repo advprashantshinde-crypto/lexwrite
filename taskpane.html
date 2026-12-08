@@ -68,6 +68,7 @@ li button{font:inherit;font-size:12px;padding:2px 9px;margin-right:6px;border:1p
 <section id="ai">
   <label for="mode">What should it do with the selected text?</label>
   <select id="mode">
+    <option value="polish">Polish and simplify (recommended)</option>
     <option value="formal">Make formal (High Court English)</option>
     <option value="shorter">Make shorter</option>
     <option value="stronger">Make more persuasive</option>
@@ -81,6 +82,16 @@ li button{font:inherit;font-size:12px;padding:2px 9px;margin-right:6px;border:1p
   <button class="b" id="repl">Replace selection</button>
   <button class="b g" id="below">Insert below</button>
   <p class="note">AI can misstate law. Verify every section and citation against the Act or a judgment before filing.</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0 4px">
+  <label for="lvl">Refine the whole draft</label>
+  <select id="lvl">
+    <option value="simple">Polish and simplify (recommended)</option>
+    <option value="light">Light polish only</option>
+    <option value="short">Shorter and plainer</option>
+  </select>
+  <button class="b" id="refine">Refine draft</button>
+  <button class="b g" id="stop">Stop</button>
+  <p class="note" id="rprog">Works paragraph by paragraph. Every change shows as a tracked change you can accept or reject. Headings, tables, dates and signature lines are left alone. A long draft can take a few minutes on the free limit.</p>
 </section>
 
 <section id="set">
@@ -166,15 +177,18 @@ const unmask=(t,map)=>map.reduce((s,[k,v])=>s.split(k).join(v),t);
 /* ---------- Free APIs ---------- */
 async function gemini(prompt,sys){
  const key=store.get('key','');if(!key)throw new Error('Add your free Gemini API key in Settings.');
- const model=store.get('model','')||'gemini-2.0-flash';
- const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:prompt}]}]})});
- if(!r.ok)throw new Error(`Gemini returned ${r.status}. Check the key, the model name, or whether the daily free limit is used up.`);
- const j=await r.json();return(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text).join('')}
+ const u=store.get('model',''),list=u?[u]:['gemini-flash-latest','gemini-3.5-flash-lite'];let last=0;
+ for(let a=0;a<list.length*2;a++){const model=list[a%list.length];
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:prompt}]}]})});
+  if(r.ok){const j=await r.json();return(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text).join('')}
+  last=r.status;if(![404,429,500,503].includes(last))break;await new Promise(z=>setTimeout(z,2500))}
+ throw new Error(`Gemini returned ${last}. Check the key and model name. If the free limit is used up or the service is busy, wait a few minutes.`)}
 async function langtool(text){
  const r=await fetch('https://api.languagetool.org/v2/check',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({text,language:'en-GB'})});
  if(!r.ok)throw new Error(`LanguageTool returned ${r.status}. Try again later.`);return(await r.json()).matches}
 const SYS='You are an expert Indian legal drafter (Bombay High Court, Aurangabad Bench practice). Never invent facts, case names, citations or statute sections; mark anything missing as [REQUIRED: ...]. Keep all bracketed placeholders unchanged. Output only the resulting text, with no commentary.';
 const MODES={
+ polish:'Polish and simplify: make the language clear, correct and easy to read. Use short sentences and everyday words wherever the legal meaning stays exact. Keep necessary legal terms and Latin maxims. Keep a formal, respectful court tone. Do not change any fact, name, date, number or section.',
  formal:'Rewrite in formal, precise Indian High Court legal English. Keep every fact, party reference and meaning unchanged.',
  shorter:'Make this shorter and tighter without losing any fact, party reference or legal meaning.',
  stronger:'Make this more persuasive in a respectful court tone. Do not add facts.',
@@ -276,6 +290,40 @@ $('#run').onclick=async()=>{try{
  $('#out').value=unmask(out.trim(),map);toast('Done. Read it before using it.')}catch(e){toast(e.message)}};
 $('#repl').onclick=()=>Word.run(async c=>{if(!$('#out').value.trim())return;c.document.getSelection().insertText($('#out').value,'Replace');await c.sync()}).catch(e=>toast(e.message));
 $('#below').onclick=()=>Word.run(async c=>{if(!$('#out').value.trim())return;c.document.getSelection().insertParagraph($('#out').value,'After');await c.sync()}).catch(e=>toast(e.message));
+
+/* ---------- Refine whole draft ---------- */
+const RL={
+ light:'Polish: fix grammar, punctuation, flow and word choice. Keep the sentence structure and legal phrasing as far as possible.',
+ simple:'Polish and simplify: make the language clear, correct and easy to read. Use short sentences and everyday words wherever the legal meaning stays exact. Keep necessary legal terms and Latin maxims. Replace archaic or wordy phrases (aforesaid, hereinafter, in order to) with plain words where safe. Keep a formal, respectful court tone.',
+ short:'Make this shorter and plainer: cut repetition and padding, use short sentences, and keep every fact and every legal point.'};
+const RSYS=SYS+' Do not change any fact, name, date, number, amount, section or article number, citation, party reference or [BRACKET]. Do not add or remove any submission. Keep each paragraph\'s leading number. Keep the language of each paragraph (English stays English, Marathi stays Marathi). Return every paragraph with its <<n>> tag, one per paragraph, and nothing else.';
+let STOP=false;
+const nums=s=>(s.match(/\d+/g)||[]).sort().join(','),brk=s=>(s.match(/\[[^\]]*\]/g)||[]).join();
+const skipP=t=>{const s=t.trim();return s.length<35||s===s.toUpperCase()||s.includes('\t')||/^(HENCE IT IS PRAYED|Place|Date|Through|Enrolment|Mobile|Email|Office|Verified at|Deponent)\b/i.test(s)};
+async function refineDoc(){
+ STOP=false;const lvl=$('#lvl').value,P=$('#rprog');let done=0,total=0;const bad=[];
+ P.textContent='Starting...';
+ await Word.run(async c=>{
+  const ps=c.document.body.paragraphs;ps.load('items/text');c.document.load('changeTrackingMode');await c.sync();
+  const prev=c.document.changeTrackingMode;try{c.document.changeTrackingMode='TrackAll'}catch(e){}
+  try{
+   const el=[];ps.items.forEach((p,i)=>{if(!skipP(p.text))el.push(i)});total=el.length;
+   if(!total){P.textContent='Nothing to refine: no body paragraphs found.';return}
+   let k=0;
+   while(k<el.length&&!STOP){
+    const grp=[];let len=0;
+    while(k<el.length&&grp.length<8&&len<2500){grp.push(el[k]);len+=ps.items[el[k]].text.length;k++}
+    const {t,map}=mask(grp.map((ix,j)=>`<<${j+1}>> ${ps.items[ix].text.trim()}`).join('\n'));
+    P.textContent=`Refining paragraphs ${done+bad.length+1} to ${done+bad.length+grp.length} of ${total}...`;
+    const out=unmask(await gemini(t,RSYS+' '+RL[lvl]),map),got={};
+    for(const m of out.matchAll(/<<(\d+)>>\s*([\s\S]*?)(?=<<\d+>>|$)/g))got[+m[1]]=m[2].trim();
+    grp.forEach((ix,j)=>{const o=ps.items[ix].text.trim(),n=got[j+1];
+     if(n&&nums(n)==nums(o)&&brk(n)==brk(o)){ps.items[ix].insertText(n,'Replace');done++}else bad.push(o.slice(0,40)+'...')});
+    await c.sync()}
+  }finally{try{c.document.changeTrackingMode=prev}catch(e){}await c.sync()}});
+ P.innerHTML=`${STOP?'Stopped. ':''}Refined ${done} of ${total} paragraphs. Open the Review tab in Word to accept or reject each change.`+(bad.length?`<br>Left unchanged for safety because numbers or [brackets] did not match: ${bad.map(esc).join('; ')}`:'')}
+$('#refine').onclick=()=>refineDoc().catch(e=>{$('#rprog').textContent=e.message});
+$('#stop').onclick=()=>{STOP=true;$('#rprog').textContent='Stopping after the current step...'};
 
 /* ---------- Settings, tabs, startup ---------- */
 $('#type').innerHTML=Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
