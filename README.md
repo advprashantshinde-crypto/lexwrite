@@ -1,17 +1,18 @@
-# LexWrite Legal: Word add-in (Phase 1 + 2)
+# LexWrite Legal: Word add-in (Phase 1 + 2 + Live & Side-Window Verify)
 
 High Court module (English). Works in Word for Microsoft 365 on Windows.
 
 ## What it does
-- **Check:** structure checker for 8 document types, your prayer style (HENCE IT IS PRAYED THAT :- A.. B.. C..), legal phrase fixes, party-term consistency, CrPC/IPC to BNSS/BNS reference flags, Marathi translation-para flag
+- **Check:** structure checker for 8 document types, your prayer style (HENCE IT IS PRAYED THAT :- A.. B.. C..), legal phrase & spelling fixes, repeated words, long-sentence alerts, party-term consistency, CrPC/IPC to BNSS/BNS reference flags, Marathi translation-para flag, and one-click "Fix all safe"
 - **Grammar:** LanguageTool (free), after masking phone, email, Aadhaar, PAN and names you list
 - **Auto-format:** Times New Roman 13/14, 1.5 line spacing
-- **Draft:** inserts cause title, document title, facts, grounds, formal paras, prayer, verification, advocate block, index, synopsis, or a full skeleton
-- **AI:** formal, shorter, persuasive, grounds from notes, English/Marathi translation (free Gemini key)
+- **Draft:** inserts cause title, document title, facts, grounds, formal paras, prayer, verification, advocate block, index, synopsis, quick court phrases, or a full skeleton
+- **Live (NEW):** live drafting assistant that watches the active paragraph as you type or move the cursor — shows instant spelling, grammar, repeated-word, legal rule, sentence-construction, and AI enhancement suggestions with diff previews, 1-click Apply/Undo, and next-line continuation suggestions
+- **AI + Side-Window Verification (NEW):** formal, shorter, persuasive, grounds from notes, English/Marathi translation, or custom instruction with word-level diff preview before applying; whole-draft Refine stages every change in the side window (`Verify each change`) with word-level diff, Locate, Edit, Accept, Reject, Undo, Accept All, and optional Word Track Changes
 
 ## Run it on your laptop (about 10 minutes)
 1. Install Node.js (LTS) from nodejs.org.
-2. Open Command Prompt in this folder and run:
+2. Double-click `start-addin.bat` in this folder (or open Command Prompt in this folder and run):
    ```
    npx office-addin-dev-certs install
    npx http-server . -S -C "%USERPROFILE%\.office-addin-dev-certs\localhost.crt" -K "%USERPROFILE%\.office-addin-dev-certs\localhost.key" -p 3000

@@ -3,11 +3,11 @@
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xsi:type="TaskPaneApp">
   <Id>7c1d2e54-3b8a-4f6e-9a10-5d2c8e4b7f31</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.1.0.0</Version>
   <ProviderName>LexWrite</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="LexWrite Legal"/>
-  <Description DefaultValue="Legal drafting assistant for Indian courts: structure checks, legal language fixes, templates and free AI rewrite."/>
+  <Description DefaultValue="Legal drafting assistant for Indian courts: live spelling/grammar/sentence coaching, side-window diff verification, structure checks, templates and free AI rewrite."/>
   <IconUrl DefaultValue="https://localhost:3000/icon-32.png"/>
   <HighResolutionIconUrl DefaultValue="https://localhost:3000/icon-64.png"/>
   <SupportUrl DefaultValue="https://localhost:3000/"/>
